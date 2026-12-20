@@ -1,0 +1,128 @@
+import ptBR from '../data/pt-BR';
+import type { LocaleContent, ProjectStatus, TechCategoryId } from '../data/schema';
+
+/**
+ * Idiomas do site. PT-BR é o padrão (servido na raiz "/").
+ * en-US, en-GB e es entram depois que o PT-BR estiver finalizado.
+ */
+export const locales = {
+  'pt-BR': { label: 'Português (Brasil)', short: 'PT', path: '/', ogLocale: 'pt_BR' },
+} as const;
+
+export type Locale = keyof typeof locales;
+export const defaultLocale: Locale = 'pt-BR';
+
+export const content: Record<Locale, LocaleContent> = {
+  'pt-BR': ptBR,
+};
+
+export interface UiStrings {
+  skipToContent: string;
+  nav: {
+    label: string;
+    menu: string;
+    about: string;
+    experience: string;
+    tech: string;
+    certifications: string;
+    projects: string;
+    contact: string;
+  };
+  theme: { toggle: string };
+  language: { label: string };
+  hero: { linkedin: string; github: string; contact: string; resume: string };
+  experience: {
+    current: string;
+    present: string;
+    periodTodo: string;
+    education: string;
+  };
+  tech: {
+    categories: Record<TechCategoryId, string>;
+    daily: string;
+    learning: string;
+  };
+  certifications: { verify: string; issuedIn: string };
+  projects: { status: Record<ProjectStatus, string>; open: string };
+  contact: { email: string };
+  footer: { backToTop: string; rights: string; builtWith: string };
+  notFound: { title: string; text: string; home: string };
+  externalHint: string;
+  months: readonly string[];
+}
+
+export const ui: Record<Locale, UiStrings> = {
+  'pt-BR': {
+    skipToContent: 'Pular para o conteúdo',
+    nav: {
+      label: 'Navegação principal',
+      menu: 'Menu',
+      about: 'Sobre',
+      experience: 'Trajetória',
+      tech: 'Tecnologias',
+      certifications: 'Certificações',
+      projects: 'Projetos',
+      contact: 'Contato',
+    },
+    theme: { toggle: 'Alternar tema claro/escuro' },
+    language: { label: 'Idioma' },
+    hero: {
+      linkedin: 'LinkedIn',
+      github: 'GitHub',
+      contact: 'Contato',
+      resume: 'Baixar currículo',
+    },
+    experience: {
+      current: 'Atual',
+      present: 'Atual',
+      periodTodo: 'Período a definir',
+      education: 'Formação',
+    },
+    tech: {
+      categories: {
+        cloud: 'Cloud',
+        iac: 'Infraestrutura como Código',
+        containers: 'Containers & Orquestração',
+        cicd: 'CI/CD',
+        observability: 'Observabilidade',
+        os: 'Sistemas Operacionais',
+        scripting: 'Scripting',
+      },
+      daily: 'Uso no dia a dia',
+      learning: 'Estudando',
+    },
+    certifications: { verify: 'Verificar no Credly', issuedIn: 'Emitida em' },
+    projects: {
+      status: { 'in-progress': 'Em andamento', done: 'Concluído' },
+      open: 'Abrir',
+    },
+    contact: { email: 'E-mail' },
+    footer: {
+      backToTop: 'Voltar ao topo',
+      rights: 'Todos os direitos reservados.',
+      builtWith: 'Feito com Astro, sem rastreadores.',
+    },
+    notFound: {
+      title: 'Página não encontrada',
+      text: 'O endereço que você tentou acessar não existe ou mudou de lugar.',
+      home: 'Voltar para o início',
+    },
+    externalHint: '(abre em nova aba)',
+    months: ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'],
+  },
+};
+
+export function t(locale: Locale): UiStrings {
+  return ui[locale];
+}
+
+export function getContent(locale: Locale): LocaleContent {
+  return content[locale];
+}
+
+/** "2026-11" -> "NOV 2026" */
+export function formatYearMonth(value: string, locale: Locale): string {
+  const [year, month] = value.split('-');
+  const label = ui[locale].months[Number(month) - 1] ?? month;
+  return `${label} ${year}`;
+}

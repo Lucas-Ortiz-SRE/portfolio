@@ -1,0 +1,138 @@
+import { z } from 'astro/zod';
+
+/**
+ * Schema do conteúdo do site. Cada idioma tem um arquivo (ex.: `pt-BR.ts`) que
+ * precisa passar por este schema: se faltar um campo, o build quebra.
+ * Dados que não mudam por idioma ficam em `shared.ts`.
+ */
+
+/** Mês no formato AAAA-MM (ex.: "2026-11"). `null` = ainda não informado (TODO). */
+export const yearMonth = z
+  .string()
+  .regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Use o formato AAAA-MM, ex.: 2026-11');
+
+const httpsUrl = z.url({ protocol: /^https$/ });
+
+/** Link opcional: `null` esconde o botão/link correspondente. */
+const optionalUrl = httpsUrl.nullable();
+
+export const linksSchema = z.object({
+  linkedin: optionalUrl,
+  github: optionalUrl,
+  /** Alias de e-mail dedicado ao site. Nunca o e-mail pessoal. */
+  email: z.email().nullable(),
+  /** PDF do currículo já tratado (sem metadados), servido de /public. */
+  resume: z.string().startsWith('/').nullable(),
+});
+
+export const experienceSharedSchema = z.object({
+  id: z.string(),
+  company: z.string(),
+  /** Nome do arquivo em src/assets/logos/ (sem extensão), ou null para monograma. */
+  logo: z.string().nullable(),
+  start: yearMonth.nullable(),
+  /** null = emprego atual. */
+  end: yearMonth.nullable(),
+  current: z.boolean(),
+  tags: z.array(z.string()),
+});
+
+export const techLevel = z.enum(['daily', 'learning']);
+
+export const techSchema = z.object({
+  name: z.string(),
+  /** Slug do Simple Icons (https://simpleicons.org). null = só texto. */
+  icon: z.string().nullable(),
+  level: techLevel,
+});
+
+export const techCategoryId = z.enum([
+  'cloud',
+  'iac',
+  'containers',
+  'cicd',
+  'observability',
+  'os',
+  'scripting',
+]);
+
+export const certificationSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  issuer: z.string(),
+  year: z.number().int().min(2000).max(2100).nullable(),
+  credlyUrl: optionalUrl,
+  /** Nome do arquivo em src/assets/badges/ (sem extensão), ou null. */
+  badge: z.string().nullable(),
+});
+
+export const projectStatus = z.enum(['in-progress', 'done']);
+
+export const sharedSchema = z.object({
+  name: z.string(),
+  /** Apenas a região. Nunca endereço. */
+  location: z.string(),
+  links: linksSchema,
+  experiences: z.array(experienceSharedSchema),
+  tech: z.record(techCategoryId, z.array(techSchema)),
+  certifications: z.array(certificationSchema),
+  projects: z.array(
+    z.object({
+      id: z.string(),
+      url: optionalUrl,
+      status: projectStatus,
+    }),
+  ),
+});
+
+/** Textos traduzíveis. As chaves de experiência/projeto batem com os `id` de shared.ts. */
+export const localeContentSchema = z.object({
+  meta: z.object({
+    title: z.string(),
+    description: z.string().max(170),
+  }),
+  hero: z.object({
+    greeting: z.string(),
+    role: z.string(),
+    tagline: z.string(),
+    photoAlt: z.string(),
+  }),
+  about: z.object({
+    paragraphs: z.array(z.string()).min(1).max(4),
+  }),
+  experiences: z.record(
+    z.string(),
+    z.object({
+      role: z.string(),
+      team: z.string().nullable(),
+      description: z.string().nullable(),
+      highlights: z.array(z.string()).max(4),
+    }),
+  ),
+  education: z.array(
+    z.object({
+      course: z.string(),
+      institution: z.string(),
+      period: z.string(),
+    }),
+  ),
+  projects: z.record(
+    z.string(),
+    z.object({
+      name: z.string(),
+      description: z.string(),
+    }),
+  ),
+  contact: z.object({
+    title: z.string(),
+    text: z.string(),
+  }),
+});
+
+export type Shared = z.infer<typeof sharedSchema>;
+export type LocaleContent = z.infer<typeof localeContentSchema>;
+export type Experience = Shared['experiences'][number];
+export type Tech = z.infer<typeof techSchema>;
+export type TechCategoryId = z.infer<typeof techCategoryId>;
+export type Certification = z.infer<typeof certificationSchema>;
+export type ProjectStatus = z.infer<typeof projectStatus>;
