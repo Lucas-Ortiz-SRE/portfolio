@@ -1,16 +1,18 @@
 ---
+import Header from '../components/Header.astro';
+import shared from '../data/shared';
+import { getContent } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const locale = 'pt-BR';
+const content = getContent(locale);
 ---
 
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Lucas Ortiz · Site Reliability Engineer</title>
-  </head>
-  <body>
-    <main>
-      <h1>Lucas Ortiz</h1>
-    </main>
-  </body>
-</html>
+<BaseLayout locale={locale} title={content.meta.title} description={content.meta.description}>
+  <Header locale={locale} name={shared.name} />
+  <main id="conteudo" tabindex="-1">
+    <div class="container section">
+      <h1>{shared.name}</h1>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,35 @@
+---
+import '../styles/global.css';
+import SkipLink from '../components/SkipLink.astro';
+import type { Locale } from '../i18n';
+import { t } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+}
+
+const { locale, title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Único JS do site: aplica o tema salvo antes da primeira pintura. -->
+    <script is:inline src="/theme.js"></script>
+    <slot name="head" />
+  </head>
+  <body>
+    <SkipLink label={t(locale).skipToContent} />
+    <slot />
+  </body>
+</html>

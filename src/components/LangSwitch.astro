@@ -1,0 +1,55 @@
+---
+import type { Locale } from '../i18n';
+import { locales, t } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const entries = Object.entries(locales) as [Locale, (typeof locales)[Locale]][];
+---
+
+<nav class="lang" aria-label={t(locale).language.label}>
+  <ul role="list">
+    {entries.map(([code, info]) => (
+      <li>
+        <a
+          href={info.path}
+          hreflang={code}
+          lang={code}
+          aria-current={code === locale ? 'page' : undefined}
+          title={info.label}
+        >
+          {info.short}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .lang ul {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+  }
+
+  .lang a {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.5rem;
+    min-height: 2.25rem;
+    border-radius: 999px;
+    color: var(--text-muted);
+    font: 600 0.72rem / 1 var(--font-mono);
+    text-decoration: none;
+  }
+
+  .lang a[aria-current='page'] {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+</style>

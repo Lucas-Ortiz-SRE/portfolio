@@ -1,0 +1,74 @@
+/*
+ * Design tokens. Cada cor usa light-dark(claro, escuro): o tema segue
+ * prefers-color-scheme, e o toggle força um dos dois via [data-theme].
+ * Contrastes conferidos para WCAG 2.2 AA (texto normal >= 4.5:1).
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Superfícies */
+  --bg: light-dark(#f7f6f2, #0b0f17);
+  --bg-elev: light-dark(#ffffff, #111723);
+  --surface: light-dark(#fbfaf7, #121a27);
+  --surface-hover: light-dark(#f1efe9, #172133);
+  --border: light-dark(#e3e0d8, #222b3b);
+  --border-strong: light-dark(#cfcbc0, #334056);
+
+  /* Texto */
+  --text: light-dark(#141a24, #e7ecf3); /* 16.1:1 nos dois temas */
+  --text-muted: light-dark(#525d6d, #9aa6b8); /* 6.2:1 / 7.8:1 */
+
+  /* Destaque (âmbar) e secundária (azul) */
+  --accent: light-dark(#9a5200, #f5b544); /* 5.4:1 / 10.6:1 */
+  --accent-soft: light-dark(rgb(154 82 0 / 0.1), rgb(245 181 68 / 0.12));
+  --accent-contrast: light-dark(#ffffff, #1a1206);
+  --accent-bg: light-dark(#9a5200, #f5b544);
+  --secondary: light-dark(#3b51c0, #8ea4ff); /* 6.2:1 / 8.1:1 */
+  --secondary-soft: light-dark(rgb(59 81 192 / 0.08), rgb(142 164 255 / 0.1));
+  --ok: light-dark(#15803d, #4ade80);
+  --ok-soft: light-dark(rgb(21 128 61 / 0.1), rgb(74 222 128 / 0.12));
+
+  /* light-dark() só aceita cores, então a sombra usa uma cor variável. */
+  --shadow-color: light-dark(rgb(20 26 36 / 0.07), rgb(0 0 0 / 0.38));
+  --shadow: 0 1px 2px var(--shadow-color), 0 10px 28px var(--shadow-color);
+
+  /* Tipografia */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --step-1: clamp(1.15rem, 1.08rem + 0.35vw, 1.3rem);
+  --step-2: clamp(1.4rem, 1.25rem + 0.7vw, 1.75rem);
+  --step-3: clamp(1.9rem, 1.55rem + 1.6vw, 2.75rem);
+  --step-4: clamp(2.5rem, 1.9rem + 3vw, 4.25rem);
+
+  /* Espaçamento e layout */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-section: clamp(4.5rem, 3rem + 6vw, 8rem);
+
+  --container: 72rem;
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --header-h: 4rem;
+
+  --radius-sm: 0.375rem;
+  --radius: 0.75rem;
+  --radius-lg: 1.25rem;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

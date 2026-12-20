@@ -1,0 +1,60 @@
+---
+import UiIcon from './UiIcon.astro';
+
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" title={label}>
+  <span class="visually-hidden">{label}</span>
+  <UiIcon name="sun" class="icon-sun" />
+  <UiIcon name="moon" class="icon-moon" />
+</button>
+
+<style>
+  .theme-toggle {
+    /* Sem JS o botão não funcionaria: só aparece quando theme.js marca <html class="js">. */
+    display: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition:
+      color 0.2s var(--ease),
+      border-color 0.2s var(--ease);
+  }
+
+  :global(.js) .theme-toggle {
+    display: inline-grid;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .theme-toggle :global(svg) {
+    grid-area: 1 / 1;
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  /* Mostra o sol no tema escuro (ação: ir para o claro) e a lua no claro. */
+  .theme-toggle :global(.icon-sun) {
+    display: none;
+  }
+
+  .theme-toggle[aria-pressed='true'] :global(.icon-sun) {
+    display: block;
+  }
+
+  .theme-toggle[aria-pressed='true'] :global(.icon-moon) {
+    display: none;
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+import { getBrandIcon } from '../lib/icons';
+
+interface Props {
+  slug: string | null;
+  class?: string;
+}
+
+const { slug, class: className } = Astro.props;
+const icon = getBrandIcon(slug);
+---
+
+{icon && (
+  <svg
+    class={className}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d={icon.path} />
+  </svg>
+)}
