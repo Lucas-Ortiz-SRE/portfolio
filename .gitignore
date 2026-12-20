@@ -1,0 +1,40 @@
+# Dependências
+node_modules/
+
+# Build
+dist/
+.astro/
+
+# Ambiente e segredos (o projeto não usa segredos; se um dia usar, só via variáveis da plataforma)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Originais com metadados (foto, PDFs, logos brutos). Só a versão tratada vai para src/assets.
+private/
+
+# Logs e caches
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+.lighthouseci/
+lighthouse-*.html
+lighthouse-*.json
+coverage/
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Ferramentas locais
+.wrangler/
+.dev.vars
