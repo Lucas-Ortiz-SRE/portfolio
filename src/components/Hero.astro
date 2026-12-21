@@ -17,7 +17,6 @@ const { locale, shared } = Astro.props;
 const { hero } = getContent(locale);
 const strings = t(locale);
 const photo = getProfilePhoto();
-const current = shared.experiences.find((e) => e.current);
 const initials = shared.name
   .split(' ')
   .map((part) => part[0])
@@ -99,7 +98,7 @@ const initials = shared.name
         <pre class="mono"><code><span class="prompt">$</span> whoami
 <span class="out">{shared.name.toLowerCase().replace(' ', '-')}</span>
 <span class="prompt">$</span> cat role
-<span class="out">{hero.role}{current && ` @ ${current.company}`}</span>
+<span class="out">{hero.role}</span>
 <span class="prompt">$</span> echo $LOCATION
 <span class="out">{shared.location}</span><span class="cursor" aria-hidden="true"></span></code></pre>
       </figure>
