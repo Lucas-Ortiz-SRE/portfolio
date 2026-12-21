@@ -23,13 +23,14 @@ const content: LocaleContent = {
     // TODO: revisar os parágrafos (rascunho montado com os dados do briefing).
     paragraphs: [
       'Sou Site Reliability Engineer no PagBank, no time de Engenharia de Confiabilidade, onde trabalho para manter serviços financeiros disponíveis, observáveis e seguros.',
-      'Antes, na CloudDog, uma consultoria especializada em AWS, dei suporte à infraestrutura cloud crítica de mais de 50 contas de clientes nos setores financeiro, fintech, e-commerce, gateways de pagamento, agronegócio e delivery, e fui mentor de mais de 10 estagiários de DevOps.',
-      'Sou certificado AWS DevOps Engineer – Professional e FinOps Certified Practitioner. Hoje estudo Kubernetes e Linux a fundo, com a meta de conquistar o título Kubestronaut.',
+      'Antes, na CloudDog, uma consultoria especializada em AWS, entrei como estagiário e me tornei SRE. Cuidei de ambientes de missão crítica de mais de 50 contas de clientes, do provisionamento com infraestrutura como código ao plantão 24/7, e treinei mais de 10 estagiários de DevOps.',
+      'Sou formado em Análise e Desenvolvimento de Sistemas e tenho quatro certificações em AWS e FinOps. Hoje aprofundo meus estudos em Kubernetes e Linux, com a meta de conquistar o título Kubestronaut.',
     ],
     stats: [
-      { value: '50+', label: 'contas AWS de clientes suportadas' },
-      { value: '10+', label: 'estagiários de DevOps mentorados' },
-      { value: '4', label: 'certificações em cloud e FinOps' },
+      { value: '50+', label: 'contas AWS de clientes em ambientes de missão crítica' },
+      { value: '22%', label: 'de redução média no custo de infraestrutura cloud' },
+      { value: '40 → 8 min', label: 'no tempo de deploy, com pipelines modernizados' },
+      { value: '10+', label: 'estagiários de DevOps treinados' },
     ],
   },
   experiences: {
@@ -41,19 +42,35 @@ const content: LocaleContent = {
         // TODO: 2 ou 3 bullets de impacto no PagBank
       ],
     },
-    clouddog: {
+    'clouddog-sre': {
       role: 'Site Reliability Engineer',
       team: null,
-      description: 'Consultoria especializada em AWS.',
+      description:
+        'Consultoria especializada em AWS. Infraestrutura de ponta a ponta para mais de 50 contas de clientes dos setores financeiro, fintech, e-commerce, gateways de pagamento, agronegócio e delivery.',
       highlights: [
-        'Suporte à infraestrutura cloud crítica de mais de 50 contas de clientes nos setores financeiro, fintech, e-commerce, gateways de pagamento, agronegócio e delivery.',
-        'Mentoria de mais de 10 estagiários de DevOps.',
-        // TODO: 1 ou 2 conquistas com números
+        'Reduzi o tempo de deploy de 40 para 8 minutos e o de provisionamento de ambientes em 60%, modernizando pipelines de CI/CD e infraestrutura como código.',
+        'Liderei iniciativas de FinOps com redução média de 22% no custo de infraestrutura cloud e economias de até 40% em clientes específicos.',
+        'Operei e escalei clusters Kubernetes (Amazon EKS) com GitOps, mantendo alta disponibilidade em produção.',
+        'Atuei em plantão 24/7, com resposta a incidentes e análises post-mortem, e treinei mais de 10 estagiários de DevOps.',
+      ],
+    },
+    'clouddog-estagio': {
+      role: 'Estagiário em DevOps',
+      team: null,
+      description: null,
+      highlights: [
+        'Apoiei o provisionamento e a manutenção de ambientes AWS com Terraform.',
+        'Participei da criação e da manutenção de pipelines de CI/CD com GitHub Actions.',
+        'Auxiliei no monitoramento com Datadog e CloudWatch e na documentação técnica de incidentes.',
       ],
     },
   },
   education: [
-    // TODO: formação acadêmica (curso, instituição, período)
+    {
+      course: 'Tecnólogo em Análise e Desenvolvimento de Sistemas',
+      institution: 'Universidade de Mogi das Cruzes',
+      period: 'JAN 2024 → JUL 2026',
+    },
   ],
   projects: {
     kubestronaut: {

@@ -9,11 +9,9 @@ import { sharedSchema, type Shared } from './schema';
  */
 const shared: Shared = {
   name: 'Lucas Ortiz',
-  // TODO: confirmar a região exibida.
   location: 'São Paulo, Brasil',
   links: {
-    // TODO: URL do perfil do LinkedIn (ex.: https://www.linkedin.com/in/seu-usuario/).
-    linkedin: null,
+    linkedin: 'https://www.linkedin.com/in/ortiz-cloud',
     github: 'https://github.com/Lucas-Ortiz-SRE',
     // TODO: e-mail alias dedicado ao site (ou deixar null para esconder).
     email: null,
@@ -31,15 +29,31 @@ const shared: Shared = {
       tags: [], // TODO: tecnologias principais no PagBank
     },
     {
-      id: 'clouddog',
+      id: 'clouddog-sre',
       company: 'CloudDog',
       logo: 'clouddog',
-      start: null, // TODO: início na CloudDog (AAAA-MM)
-      end: null, // TODO: fim na CloudDog (AAAA-MM)
+      start: '2025-07',
+      end: '2026-11',
       current: false,
-      tags: ['AWS'], // TODO: confirmar/completar as tecnologias principais
+      tags: [
+        'AWS',
+        'Kubernetes (EKS)',
+        'Terraform',
+        'CloudFormation',
+        'GitHub Actions',
+        'Argo CD',
+        'Helm',
+      ],
     },
-    // TODO: experiências anteriores
+    {
+      id: 'clouddog-estagio',
+      company: 'CloudDog',
+      logo: 'clouddog',
+      start: '2024-09',
+      end: '2025-07',
+      current: false,
+      tags: ['AWS', 'Terraform', 'GitHub Actions', 'Datadog', 'CloudWatch', 'Docker', 'Python'],
+    },
   ],
   tech: {
     cloud: [
