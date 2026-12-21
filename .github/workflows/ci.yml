@@ -12,7 +12,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Na main não cancela, para nunca interromper um deploy no meio.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -52,13 +53,21 @@ jobs:
             --include-fragments
             --index-files index.html
             --root-dir ${{ github.workspace }}/dist
-            --exclude '^https://lucasortiz\.pages\.dev'
+            --exclude '^https://lucas-ortiz-engineer\.github\.io'
             --exclude 'linkedin\.com'
             './dist/**/*.html'
           fail: true
           jobSummary: true
           format: markdown
           output: lychee/out.md
+
+      # Só na main e com o GitHub Pages ativado no repositório.
+      - name: Empacotar o site
+        if: github.ref == 'refs/heads/main' && github.event.repository.has_pages
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+          include-hidden-files: true # .well-known/security.txt
 
   audit:
     name: npm audit
@@ -97,3 +106,20 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_COMMENTS: false
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
+
+  deploy:
+    name: Deploy no GitHub Pages
+    needs: [build, audit, gitleaks]
+    if: github.ref == 'refs/heads/main' && github.event.repository.has_pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

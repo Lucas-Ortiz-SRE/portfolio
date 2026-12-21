@@ -5,7 +5,7 @@ Site-portfólio profissional de **Lucas Ortiz, Site Reliability Engineer**. É u
 - **Stack:** Astro 7 (saída 100% estática), TypeScript `strictest`, CSS puro com variáveis.
 - **JS no cliente:** só o toggle de tema (`public/theme.js`, ~1 KB). Sem frameworks de UI, sem scripts de terceiros, sem analytics.
 - **Fontes e ícones self-hosted:** Inter e JetBrains Mono via `@fontsource-variable` (licença OFL). Logos de tecnologias em `src/assets/tech/`; o ícone do GitHub nos botões vem do [Simple Icons](https://simpleicons.org) (CC0).
-- **Hospedagem:** Cloudflare Pages (headers de segurança via `public/_headers`).
+- **Hospedagem:** GitHub Pages, com deploy pelo GitHub Actions.
 
 ## Como rodar
 
@@ -98,46 +98,26 @@ Com a foto em `src/assets/photo/profile.jpg`, o hero passa a mostrá-la automati
 
 ## Deploy
 
-O site é estático: o build gera `dist/`. Nada foi configurado na sua conta. Estes são os passos manuais.
+O site é estático (o build gera `dist/`) e vai para o **GitHub Pages**, em <https://lucas-ortiz-engineer.github.io>.
 
-### Opção A: integração Git da Cloudflare Pages (recomendada)
+- O job `deploy` do `.github/workflows/ci.yml` publica a cada push na `main`, só depois de build, audit e gitleaks passarem. Não há token guardado: a autenticação é por OIDC.
+- Para esse endereço, o repositório precisa se chamar `lucas-ortiz-engineer.github.io`, com **Settings → Pages → Source: GitHub Actions**. Enquanto o Pages não estiver ativado, o job de deploy é pulado.
 
-A mais simples, sem tokens no GitHub.
+O GitHub Pages **não permite headers HTTP customizados**, então `public/_headers` é ignorado lá:
 
-1. Crie uma conta grátis na Cloudflare e vá em **Workers & Pages → Create → Pages → Connect to Git**.
-2. Autorize o acesso **só** ao repositório `portfolio`.
-3. Configure: framework preset `Astro`, build command `npm run build`, output directory `dist`, variável de ambiente `NODE_VERSION=26`.
-4. O nome do projeto define a URL: `lucasortiz` vira `https://lucasortiz.pages.dev`. Se o nome estiver ocupado, escolha outro e atualize `SITE_URL` em `astro.config.mjs`.
-5. Cada push na `main` publica. PRs ganham um preview automático.
+- a CSP vai por `<meta http-equiv>` (em `src/layouts/`), sem `frame-ancestors`, que não funciona por `<meta>`;
+- não há `Permissions-Policy`, COOP, CORP, `X-Frame-Options` nem `nosniff` próprios;
+- o HSTS fica por conta do GitHub.
 
-### Opção B: GitHub Actions + `cloudflare/wrangler-action`
-
-Bom se quiser que o deploy só aconteça depois do CI passar.
-
-1. Na Cloudflare, crie um projeto Pages do tipo **Direct Upload** e um **API Token** com a permissão `Cloudflare Pages: Edit`, limitado à sua conta.
-2. No GitHub, em **Settings → Secrets and variables → Actions**, crie os secrets `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`.
-3. Adicione um job de deploy (com `needs: [build, audit, gitleaks]`, a action fixada por SHA e `permissions: contents: read`) rodando `wrangler pages deploy dist --project-name=lucasortiz`.
-
-A desvantagem é que existe um token de deploy guardado no GitHub, que precisa ser rotacionado.
-
-### Alternativa: GitHub Pages (e o que se perde)
-
-O GitHub Pages é grátis e fica no ecossistema do GitHub (URL `https://lucas-ortiz-sre.github.io/portfolio/`, ou `lucas-ortiz-sre.github.io` com um repositório chamado `Lucas-Ortiz-SRE.github.io`). **Mas ele não permite headers HTTP customizados**, então `public/_headers` é ignorado:
-
-- só dá para colocar a CSP via `<meta http-equiv>`, e por `<meta>` as diretivas `frame-ancestors`, `report-uri` e `sandbox` não funcionam;
-- não há `Permissions-Policy`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, `X-Frame-Options` nem `Referrer-Policy` via header (este último dá para fazer por `<meta>`);
-- o HSTS fica por conta do GitHub (o `github.io` já está na lista de preload), sem controle seu;
-- a nota no securityheaders.com cai bastante.
-
-A Netlify (`*.netlify.app`) também aceita um arquivo `_headers` com a mesma sintaxe e seria uma alternativa equivalente à Cloudflare.
+Para ter todos os headers, a Cloudflare Pages e a Netlify leem o `public/_headers` sem mudanças (build `npm run build`, saída `dist`). Bastaria trocar `SITE_URL` em `astro.config.mjs`.
 
 ## Segurança
 
 ### Checklist
 
-- [x] CSP restritiva sem `unsafe-inline`/`unsafe-eval` (`script-src 'self'`, `style-src 'self'`, `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'none'`, `object-src 'none'`).
+- [x] CSP restritiva, por `<meta>` e em `public/_headers`, sem `unsafe-inline`/`unsafe-eval` (`script-src 'self'`, `style-src 'self'`, `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'none'`, `object-src 'none'`).
 - [x] Build sem nada inline: `build.inlineStylesheets: 'never'`, `assetsInlineLimit: 0`, e `scripts/check-no-inline.mjs` quebra o build se aparecer script, estilo ou handler inline.
-- [x] HSTS, `nosniff`, `Referrer-Policy`, `Permissions-Policy` negando tudo, COOP e CORP `same-origin`, `X-Frame-Options: DENY`.
+- [x] Em `public/_headers` (não se aplica ao GitHub Pages): HSTS, `nosniff`, `Referrer-Policy`, `Permissions-Policy` negando tudo, COOP e CORP `same-origin`, `X-Frame-Options: DENY`.
 - [x] `/.well-known/security.txt` com `Expires` renovado a cada build.
 - [x] Links externos com `rel="noopener noreferrer"` (componente `ExternalLink`).
 - [x] Sem formulários, sem backend, sem cookies, sem rastreadores ou scripts de terceiros.
@@ -162,9 +142,9 @@ curl -I http://localhost:4322/
 
 Depois do deploy:
 
-1. **securityheaders.com:** cole a URL (ex.: `https://lucasortiz.pages.dev`) e clique em _Scan_. Com o `_headers` atual, a meta é **A** ou **A+**.
-2. **Mozilla Observatory** (`developer.mozilla.org/observatory`): cole o domínio e rode o scan. A meta é **A** ou superior. O relatório explica cada ponto.
-3. Opcional: depois de algumas semanas estável em HTTPS, dá para adicionar `preload` ao HSTS. Isso só faz sentido com domínio próprio (não com `*.pages.dev`).
+1. **securityheaders.com:** cole a URL `https://lucas-ortiz-engineer.github.io` e clique em _Scan_. No GitHub Pages a nota fica baixa, porque ele só avalia headers. Com o `_headers` ativo em outra hospedagem, a meta seria **A** ou **A+**.
+2. **Mozilla Observatory** (`developer.mozilla.org/observatory`): cole o domínio e rode o scan. O relatório explica cada ponto.
+3. Opcional: depois de algumas semanas estável em HTTPS, dá para adicionar `preload` ao HSTS. Isso só faz sentido com domínio próprio.
 
 ### Dependências de supply chain conhecidas
 
