@@ -33,36 +33,28 @@ const content: LocaleContent = {
       { value: '10+', label: 'estagiários de DevOps treinados' },
     ],
   },
+  // Resumos curtos: o que é a empresa + o principal do trabalho. Os números ficam em about.stats.
   experiences: {
     pagbank: {
       role: 'Engenheiro de Sistemas Pleno (SRE)',
       team: 'Engenharia de Confiabilidade',
-      description: null,
-      highlights: [
-        // TODO: 2 ou 3 bullets de impacto no PagBank
-      ],
+      description:
+        'Um dos maiores bancos digitais da América Latina. Cuido da confiabilidade do ecossistema de Conta Digital, em todo o ciclo de boletos, TED, extrato e DDA: operações que fazem parte do dia a dia financeiro dos clientes.',
+      highlights: [],
     },
     'clouddog-sre': {
       role: 'Site Reliability Engineer Junior',
       team: null,
       description:
-        'Consultoria especializada em AWS. Infraestrutura de ponta a ponta para mais de 50 contas de clientes dos setores financeiro, fintech, e-commerce, gateways de pagamento, agronegócio e delivery.',
-      highlights: [
-        'Reduzi o tempo de deploy de 40 para 8 minutos e o de provisionamento de ambientes em 60%, modernizando pipelines de CI/CD e infraestrutura como código.',
-        'Liderei iniciativas de FinOps com redução média de 22% no custo de infraestrutura cloud e economias de até 40% em clientes específicos.',
-        'Operei e escalei clusters Kubernetes (Amazon EKS) com GitOps, mantendo alta disponibilidade em produção.',
-        'Atuei em plantão 24/7, com resposta a incidentes e análises post-mortem, e treinei mais de 10 estagiários de DevOps.',
-      ],
+        'Consultoria especializada em AWS. Cuidei da infraestrutura de missão crítica de mais de 50 contas de clientes, do setor financeiro ao agronegócio, com automação, Kubernetes, FinOps e resposta a incidentes 24/7.',
+      highlights: [],
     },
     'clouddog-estagio': {
       role: 'Estagiário em DevOps',
       team: null,
-      description: null,
-      highlights: [
-        'Apoiei o provisionamento e a manutenção de ambientes AWS com Terraform.',
-        'Participei da criação e da manutenção de pipelines de CI/CD com GitHub Actions.',
-        'Auxiliei no monitoramento com Datadog e CloudWatch e na documentação técnica de incidentes.',
-      ],
+      description:
+        'Apoiei a operação de ambientes AWS com Terraform, CI/CD e observabilidade, base que me levou à efetivação como SRE em menos de um ano.',
+      highlights: [],
     },
   },
   education: [

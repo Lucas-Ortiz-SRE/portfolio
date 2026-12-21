@@ -26,7 +26,17 @@ const shared: Shared = {
       start: '2026-11',
       end: null,
       current: true,
-      tags: [], // TODO: tecnologias principais no PagBank
+      tags: [
+        'AWS',
+        'Kubernetes',
+        'Terraform',
+        'Argo CD',
+        'Datadog',
+        'Grafana',
+        'Prometheus',
+        'Go',
+        'Python',
+      ],
     },
     {
       id: 'clouddog-sre',
