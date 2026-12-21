@@ -1,8 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// TODO: trocar pelo endereço final do site quando o deploy estiver definido.
-const SITE_URL = 'https://lucasortiz.pages.dev';
+const SITE_URL = 'https://lucas-ortiz-engineer.github.io';
 
 export default defineConfig({
   site: SITE_URL,

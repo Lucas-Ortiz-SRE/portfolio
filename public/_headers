@@ -1,4 +1,5 @@
-# Headers de segurança servidos pela Cloudflare Pages.
+# Headers de segurança para hospedagens que leem este arquivo (Cloudflare Pages, Netlify)
+# e para o `npm run serve`. O GitHub Pages ignora: lá a CSP vem do <meta> no layout.
 # Documentação: https://developers.cloudflare.com/pages/configuration/headers/
 # A CSP não usa 'unsafe-inline' nem hashes porque o build não gera nada inline
 # (conferido por scripts/check-no-inline.mjs).

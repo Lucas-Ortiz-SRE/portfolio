@@ -13,6 +13,13 @@ interface Props {
 }
 
 const { locale, title, description, noindex = false } = Astro.props;
+// O GitHub Pages não permite headers HTTP, então a CSP vai em <meta>. Só no build:
+// o servidor de dev do Astro usa scripts e estilos inline. (frame-ancestors não
+// funciona por <meta>; continua em public/_headers para hospedagens com headers.)
+const csp = import.meta.env.PROD
+  ? "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"
+  : null;
+
 const site = Astro.site;
 const canonical = new URL(Astro.url.pathname, site).href;
 const ogImage = new URL('/og.png', site).href;
@@ -39,6 +46,7 @@ const jsonLd = {
 <html lang={locale}>
   <head>
     <meta charset="utf-8" />
+    {csp && <meta http-equiv="Content-Security-Policy" content={csp} />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
