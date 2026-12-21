@@ -31,6 +31,11 @@ export interface UiStrings {
     services: string;
     contact: string;
   };
+  /** Títulos das seções. O trecho entre asteriscos sai na cor de destaque. */
+  headings: Record<
+    'about' | 'experience' | 'tech' | 'certifications' | 'projects' | 'services',
+    string
+  >;
   theme: { toggle: string };
   language: { label: string };
   hero: { linkedin: string; github: string; contact: string; resume: string };
@@ -40,11 +45,12 @@ export interface UiStrings {
     periodTodo: string;
     education: string;
   };
+  facts: { now: string; certifications: string; location: string };
   tech: {
     categories: Record<TechCategoryId, string>;
   };
   certifications: { verify: string; issuedIn: string };
-  projects: { title: string; status: Record<ProjectStatus, string>; open: string };
+  projects: { status: Record<ProjectStatus, string>; open: string };
   contact: { email: string };
   footer: { backToTop: string; rights: string; madeBy: string };
   notFound: { title: string; text: string; home: string };
@@ -66,6 +72,14 @@ export const ui: Record<Locale, UiStrings> = {
       services: 'Serviços',
       contact: 'Contato',
     },
+    headings: {
+      about: 'Confiabilidade é *o meu trabalho*',
+      experience: 'Trajetória *profissional*',
+      tech: 'Tecnologias *que eu uso*',
+      certifications: 'Conhecimento *certificado*',
+      projects: 'Projetos *& Conteúdo*',
+      services: 'Serviços *personalizados*',
+    },
     theme: { toggle: 'Alternar tema claro/escuro' },
     language: { label: 'Idioma' },
     hero: {
@@ -80,6 +94,7 @@ export const ui: Record<Locale, UiStrings> = {
       periodTodo: 'Período a definir',
       education: 'Formação',
     },
+    facts: { now: 'Hoje', certifications: 'Certificações', location: 'Base' },
     tech: {
       categories: {
         cloud: 'Cloud',
@@ -93,7 +108,6 @@ export const ui: Record<Locale, UiStrings> = {
     },
     certifications: { verify: 'Verificar no Credly', issuedIn: 'Emitida em' },
     projects: {
-      title: 'Projetos & Conteúdo',
       status: { 'in-progress': 'Em andamento', 'coming-soon': 'Em breve', done: 'Concluído' },
       open: 'Abrir',
     },

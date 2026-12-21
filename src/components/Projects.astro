@@ -11,10 +11,9 @@ import UiIcon from './UiIcon.astro';
 interface Props {
   locale: Locale;
   shared: Shared;
-  title: string;
 }
 
-const { locale, shared, title } = Astro.props;
+const { locale, shared } = Astro.props;
 const content = getContent(locale);
 const strings = t(locale);
 const projects = shared.projects.map((project) => {
@@ -26,7 +25,7 @@ const projects = shared.projects.map((project) => {
 
 <section id="projetos" class="section" aria-labelledby="projetos-title">
   <div class="container">
-    <SectionHeading id="projetos-title" num="05" title={title} />
+    <SectionHeading id="projetos-title" title={strings.headings.projects} />
 
     <ul class="grid" role="list">
       {projects.map((project) => (

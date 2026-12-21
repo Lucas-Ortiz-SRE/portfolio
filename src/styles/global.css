@@ -1,3 +1,4 @@
+@import '@fontsource-variable/archivo/wdth.css';
 @import '@fontsource-variable/inter/wght.css';
 @import '@fontsource-variable/jetbrains-mono/wght.css';
 @import './tokens.css';
@@ -16,7 +17,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-h) + var(--space-5));
+  scroll-padding-top: calc(var(--header-h) + var(--space-4));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -58,6 +59,12 @@ ul[role='list'],
 ol[role='list'] {
   list-style: none;
   padding: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-stretch: 112%;
 }
 
 h1,
@@ -110,8 +117,8 @@ p {
   padding-block: var(--space-section);
 }
 
-.section + .section {
-  border-top: 1px solid var(--border);
+.accent {
+  color: var(--accent);
 }
 
 /* ---------- Botões ---------- */

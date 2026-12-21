@@ -33,7 +33,7 @@ const groups = order
 
 <section id="tecnologias" class="section" aria-labelledby="tecnologias-title">
   <div class="container">
-    <SectionHeading id="tecnologias-title" num="03" title={strings.nav.tech} />
+    <SectionHeading id="tecnologias-title" title={strings.headings.tech} />
 
     <div class="groups">
       {groups.map((group) => (
@@ -63,49 +63,37 @@ const groups = order
 </section>
 
 <style>
+  /* Uma linha por categoria: nome à esquerda, ferramentas à direita. */
   .groups {
-    display: grid;
-    gap: var(--space-4);
+    border-top: 1px solid var(--border);
   }
 
   .group {
-    padding: var(--space-5);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--border);
   }
 
   h3 {
-    margin-bottom: var(--space-4);
     color: var(--text-muted);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-size: var(--step-0);
+    font-weight: 500;
+    letter-spacing: 0;
   }
 
   .tiles {
-    display: grid;
-    gap: var(--space-3);
-    grid-template-columns: repeat(auto-fill, minmax(5.75rem, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-6);
   }
 
   .tile {
-    display: grid;
-    gap: var(--space-2);
-    justify-items: center;
-    padding: var(--space-3) var(--space-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background: var(--bg-elev);
-    font-size: var(--step--1);
-    font-weight: 500;
-    text-align: center;
-    transition: border-color 0.2s var(--ease);
-  }
-
-  .tile:hover {
-    border-color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--step-1);
+    font-weight: 600;
   }
 
   /* Fundo branco nos dois temas: as logos oficiais foram feitas para fundo claro. */
@@ -115,8 +103,9 @@ const groups = order
     place-items: center;
     width: 3rem;
     height: 3rem;
-    padding: 0.3rem;
-    border-radius: var(--radius-sm);
+    padding: 0.35rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     background: #fff;
   }
 
@@ -126,32 +115,10 @@ const groups = order
     object-fit: contain;
   }
 
-  @media (min-width: 40rem) {
-    .groups {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .group-observability {
-      grid-column: 1 / -1;
-    }
-  }
-
-  /* Desktop: quatro grupos de dois itens em cima; embaixo, larguras pelo nº de itens. */
-  @media (min-width: 68rem) {
-    .groups {
-      grid-template-columns: repeat(12, 1fr);
-    }
-
+  @media (min-width: 60rem) {
     .group {
-      grid-column: span 3;
-    }
-
-    .group-cicd {
-      grid-column: span 5;
-    }
-
-    .group-observability {
-      grid-column: span 4;
+      grid-template-columns: 18rem 1fr;
+      align-items: center;
     }
   }
 </style>

@@ -129,7 +129,6 @@ export const localeContentSchema = z.object({
     }),
   ),
   services: z.object({
-    title: z.string(),
     intro: z.string(),
     items: z.record(z.string(), z.object({ name: z.string(), description: z.string() })),
     ctaText: z.string(),

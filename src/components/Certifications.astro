@@ -20,7 +20,7 @@ const certs = shared.certifications.map((cert) => ({ ...cert, image: getBadge(ce
 
 <section id="certificacoes" class="section" aria-labelledby="certificacoes-title">
   <div class="container">
-    <SectionHeading id="certificacoes-title" num="04" title={strings.nav.certifications} />
+    <SectionHeading id="certificacoes-title" title={strings.headings.certifications} />
 
     <ul class="grid" role="list">
       {certs.map((cert) => (
@@ -30,8 +30,8 @@ const certs = shared.certifications.map((cert) => ({ ...cert, image: getBadge(ce
               <Image
                 src={cert.image}
                 alt={`Badge ${cert.name}`}
-                width={96}
-                height={96}
+                width={256}
+                height={256}
                 loading="lazy"
               />
             ) : (
@@ -68,57 +68,60 @@ const certs = shared.certifications.map((cert) => ({ ...cert, image: getBadge(ce
   .grid {
     display: grid;
     gap: var(--space-4);
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   }
 
   .card {
     display: flex;
-    gap: var(--space-5);
+    flex-direction: column;
     align-items: center;
-    padding: var(--space-5);
+    gap: var(--space-4);
+    padding: var(--space-6) var(--space-5) var(--space-4);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
     background: var(--surface);
+    text-align: center;
     transition: border-color 0.25s var(--ease);
   }
 
   .card:hover {
-    border-color: var(--border-strong);
+    border-color: var(--accent);
   }
 
   .badge {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 5rem;
-    height: 5rem;
+    width: 8rem;
+    height: 8rem;
   }
 
-  .badge :global(img) {
+  .badge :global(img),
+  .badge :global(.badge-fallback) {
     width: 100%;
     height: 100%;
     object-fit: contain;
   }
 
-  .badge :global(.badge-fallback) {
-    width: 3rem;
-    height: 3rem;
-    color: var(--accent);
+  .body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
   }
 
   h3 {
-    font-size: var(--step-1);
+    font-size: var(--step-0);
     font-weight: 650;
-    letter-spacing: -0.01em;
+    line-height: 1.3;
   }
 
   .meta {
-    margin-top: var(--space-1);
+    margin-block: var(--space-2) auto;
+    padding-bottom: var(--space-3);
     color: var(--text-muted);
-    font-size: 0.8rem;
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
   }
 
-  .verify {
+  .body :global(.verify) {
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);
@@ -129,11 +132,11 @@ const certs = shared.certifications.map((cert) => ({ ...cert, image: getBadge(ce
     text-decoration: none;
   }
 
-  .verify:hover {
+  .body :global(.verify:hover) {
     text-decoration: underline;
   }
 
-  .verify :global(svg) {
+  .body :global(.verify svg) {
     width: 1rem;
     height: 1rem;
   }

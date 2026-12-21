@@ -17,7 +17,7 @@ const content: LocaleContent = {
     // TODO: revisar a frase de apresentação.
     tagline:
       'Cuido para que sistemas críticos fiquem de pé: confiabilidade, automação e infraestrutura em nuvem.',
-    photoAlt: 'Lucas Ortiz sorrindo, de camiseta laranja, no AWS Summit 2026',
+    photoAlt: 'Lucas Ortiz sorrindo, de camisa polo preta',
   },
   about: {
     // TODO: revisar os parágrafos (rascunho montado com os dados do briefing).
@@ -80,7 +80,6 @@ const content: LocaleContent = {
     },
   },
   services: {
-    title: 'Serviços Personalizados',
     intro:
       'Cada ambiente tem seu contexto. Por isso, o trabalho começa entendendo o seu cenário e termina em uma solução feita para ele.',
     items: {

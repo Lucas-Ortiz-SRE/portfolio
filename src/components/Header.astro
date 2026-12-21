@@ -15,14 +15,14 @@ const strings = t(locale);
 const home = locales[locale].path;
 
 const items = [
-  { href: `${home}#sobre`, num: '01', label: strings.nav.about },
-  { href: `${home}#trajetoria`, num: '02', label: strings.nav.experience },
-  { href: `${home}#tecnologias`, num: '03', label: strings.nav.tech },
-  { href: `${home}#certificacoes`, num: '04', label: strings.nav.certifications },
-  { href: `${home}#projetos`, num: '05', label: strings.nav.projects },
-  { href: `${home}#servicos`, num: '06', label: strings.nav.services },
-  { href: `${home}#contato`, num: '07', label: strings.nav.contact },
+  { href: `${home}#sobre`, label: strings.nav.about },
+  { href: `${home}#trajetoria`, label: strings.nav.experience },
+  { href: `${home}#tecnologias`, label: strings.nav.tech },
+  { href: `${home}#certificacoes`, label: strings.nav.certifications },
+  { href: `${home}#projetos`, label: strings.nav.projects },
+  { href: `${home}#servicos`, label: strings.nav.services },
 ];
+const contact = { href: `${home}#contato`, label: strings.nav.contact };
 const hasManyLocales = Object.keys(locales).length > 1;
 ---
 
@@ -39,12 +39,7 @@ const hasManyLocales = Object.keys(locales).length > 1;
       <ul role="list">
         {items.map((item) => (
           <li>
-            <a href={item.href}>
-              <span class="num mono" aria-hidden="true">
-                {item.num}
-              </span>
-              {item.label}
-            </a>
+            <a href={item.href}>{item.label}</a>
           </li>
         ))}
       </ul>
@@ -52,6 +47,9 @@ const hasManyLocales = Object.keys(locales).length > 1;
 
     <div class="actions">
       {hasManyLocales && <LangSwitch locale={locale} />}
+      <a class="btn btn--primary contact" href={contact.href}>
+        {contact.label}
+      </a>
       <ThemeToggle label={strings.theme.toggle} />
 
       <details class="nav-mobile">
@@ -62,14 +60,9 @@ const hasManyLocales = Object.keys(locales).length > 1;
         </summary>
         <nav aria-label={strings.nav.label}>
           <ul role="list">
-            {items.map((item) => (
+            {[...items, contact].map((item) => (
               <li>
-                <a href={item.href}>
-                  <span class="num mono" aria-hidden="true">
-                    {item.num}
-                  </span>
-                  {item.label}
-                </a>
+                <a href={item.href}>{item.label}</a>
               </li>
             ))}
           </ul>
@@ -80,13 +73,12 @@ const hasManyLocales = Object.keys(locales).length > 1;
 </header>
 
 <style>
+  /* Barra flutuante: solta das bordas, acompanha a rolagem. */
   .site-header {
     position: sticky;
-    top: 0;
+    top: var(--space-3);
     z-index: 50;
-    border-bottom: 1px solid var(--border);
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
-    backdrop-filter: saturate(160%) blur(14px);
+    margin-top: var(--space-3);
   }
 
   .bar {
@@ -94,7 +86,17 @@ const hasManyLocales = Object.keys(locales).length > 1;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
-    height: var(--header-h);
+    height: 4rem;
+    padding-inline: var(--space-4) var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--bg-elev) 86%, transparent);
+    box-shadow: var(--shadow);
+    backdrop-filter: saturate(160%) blur(14px);
+  }
+
+  .contact {
+    display: none;
   }
 
   .brand {
@@ -104,6 +106,7 @@ const hasManyLocales = Object.keys(locales).length > 1;
     font-weight: 650;
     letter-spacing: -0.01em;
     text-decoration: none;
+    white-space: nowrap;
   }
 
   .brand-mark {
@@ -116,11 +119,6 @@ const hasManyLocales = Object.keys(locales).length > 1;
     color: var(--accent);
     font-size: 0.8rem;
     font-weight: 700;
-  }
-
-  .num {
-    color: var(--accent);
-    font-size: 0.72rem;
   }
 
   .nav-desktop {
@@ -212,6 +210,10 @@ const hasManyLocales = Object.keys(locales).length > 1;
   @media (min-width: 68rem) {
     .nav-desktop {
       display: block;
+    }
+
+    .contact {
+      display: inline-flex;
     }
 
     .nav-mobile {

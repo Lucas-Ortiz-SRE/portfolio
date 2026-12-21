@@ -3,7 +3,6 @@ import type { Shared } from '../data/schema';
 import type { Locale } from '../i18n';
 import { getContent, t } from '../i18n';
 import ExternalLink from './ExternalLink.astro';
-import SectionHeading from './SectionHeading.astro';
 import UiIcon from './UiIcon.astro';
 
 interface Props {
@@ -18,15 +17,13 @@ const strings = t(locale);
 
 <section id="contato" class="section" aria-labelledby="contato-title">
   <div class="container">
-    <SectionHeading id="contato-title" num="07" title={strings.nav.contact} />
-
     <div class="panel reveal">
-      <p class="title">{contact.title}</p>
+      <h2 id="contato-title">{contact.title}</h2>
       <p class="text">{contact.text}</p>
       <ul class="links" role="list">
         {shared.links.linkedin && (
           <li>
-            <ExternalLink class="btn btn--primary" href={shared.links.linkedin}>
+            <ExternalLink class="btn" href={shared.links.linkedin}>
               {strings.hero.linkedin}
               <UiIcon name="arrowUpRight" />
               <span class="visually-hidden">{strings.externalHint}</span>
@@ -48,26 +45,22 @@ const strings = t(locale);
 
 <style>
   .panel {
-    position: relative;
-    overflow: hidden;
-    padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
-    border: 1px solid var(--border);
+    padding: clamp(2rem, 1rem + 5vw, 5rem);
     border-radius: var(--radius-lg);
-    background:
-      radial-gradient(circle at 100% 0%, var(--accent-soft), transparent 55%), var(--surface);
+    background: var(--beam);
+    color: #1a1206; /* 10.6:1 sobre o âmbar */
   }
 
-  .title {
-    font-size: var(--step-3);
-    font-weight: 750;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
+  h2 {
+    font-size: clamp(2.75rem, 1.8rem + 4.5vw, 5.25rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
   }
 
   .text {
     max-width: 36rem;
-    margin-top: var(--space-3);
-    color: var(--text-muted);
+    margin-top: var(--space-5);
     font-size: var(--step-1);
   }
 
@@ -76,5 +69,15 @@ const strings = t(locale);
     flex-wrap: wrap;
     gap: var(--space-3);
     margin-top: var(--space-6);
+  }
+
+  .links :global(.btn) {
+    border-color: #1a1206;
+    background: #1a1206;
+    color: #fff;
+  }
+
+  .links :global(.btn:focus-visible) {
+    outline-color: #1a1206;
   }
 </style>

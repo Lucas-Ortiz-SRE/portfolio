@@ -11,7 +11,7 @@ import TechStack from '../components/TechStack.astro';
 import Timeline from '../components/Timeline.astro';
 import shared from '../data/shared';
 import type { Locale } from '../i18n';
-import { getContent, t } from '../i18n';
+import { getContent } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const locale: Locale = 'pt-BR';
@@ -22,11 +22,11 @@ const content = getContent(locale);
   <Header locale={locale} name={shared.name} />
   <main id="conteudo" tabindex="-1">
     <Hero locale={locale} shared={shared} />
-    <About locale={locale} />
+    <About locale={locale} shared={shared} />
     <Timeline locale={locale} shared={shared} />
     <TechStack locale={locale} shared={shared} />
     <Certifications locale={locale} shared={shared} />
-    <Projects locale={locale} shared={shared} title={t(locale).projects.title} />
+    <Projects locale={locale} shared={shared} />
     <Services locale={locale} shared={shared} />
     <Contact locale={locale} shared={shared} />
   </main>

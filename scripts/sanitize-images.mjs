@@ -2,6 +2,7 @@
 // metadados (EXIF, GPS, autor, software, ICC) no projeto.
 //
 //   private/profile.(jpg|png|webp|heic...)  -> src/assets/photo/profile.jpg
+//   private/cutout.png (fundo transparente)   -> src/assets/photo/cutout.png
 //   private/logos/<nome>.(png|jpg|svg|...)  -> src/assets/logos/<nome>.png
 //   private/badges/<nome>.(png|jpg|svg|...) -> src/assets/badges/<nome>.png
 //   private/tech/<nome>.(png|jpg|svg|...)   -> src/assets/tech/<nome>.png
@@ -59,6 +60,19 @@ if (photo) {
     .toFile(out);
   await assertNoMetadata(out);
   done.push(`${photo} -> ${out}`);
+}
+
+// Retrato recortado (fundo transparente), usado no hero.
+const cutout = (await listImages(PRIVATE)).find((f) => parse(f).name.toLowerCase() === 'cutout');
+if (cutout) {
+  await mkdir('src/assets/photo', { recursive: true });
+  const out = 'src/assets/photo/cutout.png';
+  await clean(cutout)
+    .resize({ width: 1600, height: 2000, fit: 'inside', withoutEnlargement: true })
+    .png({ compressionLevel: 9 })
+    .toFile(out);
+  await assertNoMetadata(out);
+  done.push(`${cutout} -> ${out}`);
 }
 
 // Logos e badges (SVG é rasterizado: evita SVG com script ou metadados embutidos)

@@ -1,49 +1,22 @@
 ---
 interface Props {
   id: string;
-  num: string;
+  /** O trecho entre asteriscos sai na cor de destaque. */
   title: string;
 }
-const { id, num, title } = Astro.props;
+const { id, title } = Astro.props;
+const parts = title.split('*');
 ---
 
-<div class="heading reveal">
-  <h2 id={id}>
-    <span class="num mono" aria-hidden="true">
-      {num} /
-    </span>
-    {title}
-  </h2>
-  <span class="rule" aria-hidden="true"></span>
-</div>
+<h2 id={id} class="reveal">
+  {parts.map((part, i) => (i % 2 ? <span class="accent">{part}</span> : part))}
+</h2>
 
 <style>
-  .heading {
-    display: flex;
-    align-items: center;
-    gap: var(--space-5);
-    margin-bottom: var(--space-7);
-  }
-
   h2 {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-3);
-    font-size: var(--step-3);
+    margin-bottom: var(--space-7);
+    font-size: var(--step-4);
     font-weight: 700;
-  }
-
-  .num {
-    color: var(--accent);
-    font-size: 0.45em;
-    font-weight: 600;
-    letter-spacing: 0;
-    white-space: nowrap;
-  }
-
-  .rule {
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(to right, var(--border-strong), transparent);
+    line-height: 1.05;
   }
 </style>
