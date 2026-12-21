@@ -1,0 +1,90 @@
+---
+import type { Shared } from '../data/schema';
+import type { Locale } from '../i18n';
+import { getContent, t } from '../i18n';
+import BrandIcon from './BrandIcon.astro';
+import ExternalLink from './ExternalLink.astro';
+import SectionHeading from './SectionHeading.astro';
+import UiIcon from './UiIcon.astro';
+
+interface Props {
+  locale: Locale;
+  shared: Shared;
+}
+
+const { locale, shared } = Astro.props;
+const { contact } = getContent(locale);
+const strings = t(locale);
+---
+
+<section id="contato" class="section" aria-labelledby="contato-title">
+  <div class="container">
+    <SectionHeading id="contato-title" num="06" title={strings.nav.contact} />
+
+    <div class="panel reveal">
+      <p class="title">{contact.title}</p>
+      <p class="text">{contact.text}</p>
+      <ul class="links" role="list">
+        {shared.links.linkedin && (
+          <li>
+            <ExternalLink class="btn btn--primary" href={shared.links.linkedin}>
+              {strings.hero.linkedin}
+              <UiIcon name="arrowUpRight" />
+              <span class="visually-hidden">{strings.externalHint}</span>
+            </ExternalLink>
+          </li>
+        )}
+        {shared.links.github && (
+          <li>
+            <ExternalLink class="btn" href={shared.links.github}>
+              <BrandIcon slug="github" />
+              {strings.hero.github}
+              <span class="visually-hidden">{strings.externalHint}</span>
+            </ExternalLink>
+          </li>
+        )}
+        {shared.links.email && (
+          <li>
+            <a class="btn" href={`mailto:${shared.links.email}`}>
+              <UiIcon name="mail" />
+              {shared.links.email}
+            </a>
+          </li>
+        )}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panel {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(circle at 100% 0%, var(--accent-soft), transparent 55%), var(--surface);
+  }
+
+  .title {
+    font-size: var(--step-3);
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .text {
+    max-width: 36rem;
+    margin-top: var(--space-3);
+    color: var(--text-muted);
+    font-size: var(--step-1);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+</style>

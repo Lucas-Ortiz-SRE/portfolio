@@ -1,0 +1,130 @@
+---
+import type { Shared } from '../data/schema';
+import type { Locale } from '../i18n';
+import { getContent, t } from '../i18n';
+import ExternalLink from './ExternalLink.astro';
+import SectionHeading from './SectionHeading.astro';
+import UiIcon from './UiIcon.astro';
+
+interface Props {
+  locale: Locale;
+  shared: Shared;
+  title: string;
+}
+
+const { locale, shared, title } = Astro.props;
+const content = getContent(locale);
+const strings = t(locale);
+const projects = shared.projects.map((project) => {
+  const text = content.projects[project.id];
+  if (!text) throw new Error(`Falta o texto do projeto "${project.id}" em ${locale}.`);
+  return { ...project, ...text };
+});
+---
+
+<section id="projetos" class="section" aria-labelledby="projetos-title">
+  <div class="container">
+    <SectionHeading id="projetos-title" num="05" title={title} />
+
+    <ul class="grid" role="list">
+      {projects.map((project) => (
+        <li class="card reveal">
+          <span class:list={['status', 'mono', project.status]}>
+            {strings.projects.status[project.status]}
+          </span>
+          <h3>
+            {project.url ? (
+              <ExternalLink class="stretched" href={project.url}>
+                {project.name}
+                <span class="visually-hidden">{strings.externalHint}</span>
+              </ExternalLink>
+            ) : (
+              project.name
+            )}
+          </h3>
+          <p>{project.description}</p>
+          {project.url && <UiIcon name="arrowUpRight" class="arrow" />}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition:
+      border-color 0.25s var(--ease),
+      transform 0.25s var(--ease);
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+  }
+
+  .card:has(.stretched):hover {
+    transform: translateY(-2px);
+  }
+
+  .status {
+    align-self: flex-start;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .status.in-progress {
+    background: var(--secondary-soft);
+    color: var(--secondary);
+  }
+
+  .status.done {
+    background: var(--ok-soft);
+    color: var(--ok);
+  }
+
+  h3 {
+    font-size: var(--step-1);
+    font-weight: 650;
+  }
+
+  .stretched {
+    text-decoration: none;
+  }
+
+  /* O card inteiro vira área clicável, mantendo um único link acessível. */
+  .stretched::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  p {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+
+  .card :global(.arrow) {
+    position: absolute;
+    top: var(--space-5);
+    right: var(--space-5);
+    width: 1.1rem;
+    height: 1.1rem;
+    color: var(--text-muted);
+  }
+</style>

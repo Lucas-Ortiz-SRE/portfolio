@@ -1,0 +1,140 @@
+---
+import { Image } from 'astro:assets';
+import type { Shared } from '../data/schema';
+import type { Locale } from '../i18n';
+import { t } from '../i18n';
+import { getBadge } from '../lib/assets';
+import ExternalLink from './ExternalLink.astro';
+import SectionHeading from './SectionHeading.astro';
+import UiIcon from './UiIcon.astro';
+
+interface Props {
+  locale: Locale;
+  shared: Shared;
+}
+
+const { locale, shared } = Astro.props;
+const strings = t(locale);
+const certs = shared.certifications.map((cert) => ({ ...cert, image: getBadge(cert.badge) }));
+---
+
+<section id="certificacoes" class="section" aria-labelledby="certificacoes-title">
+  <div class="container">
+    <SectionHeading id="certificacoes-title" num="04" title={strings.nav.certifications} />
+
+    <ul class="grid" role="list">
+      {certs.map((cert) => (
+        <li class="card reveal">
+          <div class="badge">
+            {cert.image ? (
+              <Image
+                src={cert.image}
+                alt={`Badge ${cert.name}`}
+                width={96}
+                height={96}
+                loading="lazy"
+              />
+            ) : (
+              <UiIcon name="badge" class="badge-fallback" />
+            )}
+          </div>
+          <div class="body">
+            <h3>{cert.name}</h3>
+            <p class="meta mono">
+              {cert.issuer}
+              {cert.year && (
+                <>
+                  <span aria-hidden="true"> · </span>
+                  <span class="visually-hidden">, {strings.certifications.issuedIn} </span>
+                  {cert.year}
+                </>
+              )}
+            </p>
+            {cert.credlyUrl && (
+              <ExternalLink class="verify" href={cert.credlyUrl}>
+                {strings.certifications.verify}
+                <UiIcon name="arrowUpRight" />
+                <span class="visually-hidden">{strings.externalHint}</span>
+              </ExternalLink>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr));
+  }
+
+  .card {
+    display: flex;
+    gap: var(--space-5);
+    align-items: center;
+    padding: var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition: border-color 0.25s var(--ease);
+  }
+
+  .card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .badge {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+  }
+
+  .badge :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .badge :global(.badge-fallback) {
+    width: 3rem;
+    height: 3rem;
+    color: var(--accent);
+  }
+
+  h3 {
+    font-size: var(--step-1);
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+
+  .meta {
+    margin-top: var(--space-1);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  .verify {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 2.75rem;
+    color: var(--accent);
+    font-size: var(--step--1);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .verify:hover {
+    text-decoration: underline;
+  }
+
+  .verify :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+</style>

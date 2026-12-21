@@ -27,6 +27,11 @@ const content: LocaleContent = {
       'Antes, na CloudDog, uma consultoria especializada em AWS, dei suporte à infraestrutura cloud crítica de mais de 50 contas de clientes nos setores financeiro, fintech, e-commerce, gateways de pagamento, agronegócio e delivery, e fui mentor de mais de 10 estagiários de DevOps.',
       'Sou certificado AWS DevOps Engineer – Professional e FinOps Certified Practitioner. Hoje estudo Kubernetes e Linux a fundo, com a meta de conquistar o título Kubestronaut.',
     ],
+    stats: [
+      { value: '50+', label: 'contas AWS de clientes suportadas' },
+      { value: '10+', label: 'estagiários de DevOps mentorados' },
+      { value: '4', label: 'certificações em cloud e FinOps' },
+    ],
   },
   experiences: {
     pagbank: {

@@ -1,18 +1,32 @@
 ---
+import About from '../components/About.astro';
+import Certifications from '../components/Certifications.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Projects from '../components/Projects.astro';
+import TechStack from '../components/TechStack.astro';
+import Timeline from '../components/Timeline.astro';
 import shared from '../data/shared';
-import { getContent } from '../i18n';
+import type { Locale } from '../i18n';
+import { getContent, t } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const locale = 'pt-BR';
+const locale: Locale = 'pt-BR';
 const content = getContent(locale);
 ---
 
 <BaseLayout locale={locale} title={content.meta.title} description={content.meta.description}>
   <Header locale={locale} name={shared.name} />
   <main id="conteudo" tabindex="-1">
-    <div class="container section">
-      <h1>{shared.name}</h1>
-    </div>
+    <Hero locale={locale} shared={shared} />
+    <About locale={locale} />
+    <Timeline locale={locale} shared={shared} />
+    <TechStack locale={locale} shared={shared} />
+    <Certifications locale={locale} shared={shared} />
+    <Projects locale={locale} shared={shared} title={t(locale).projects.title} />
+    <Contact locale={locale} shared={shared} />
   </main>
+  <Footer locale={locale} name={shared.name} />
 </BaseLayout>

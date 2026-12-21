@@ -1,0 +1,89 @@
+---
+import type { Locale } from '../i18n';
+import { getContent, t } from '../i18n';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { about } = getContent(locale);
+---
+
+<section id="sobre" class="section" aria-labelledby="sobre-title">
+  <div class="container">
+    <SectionHeading id="sobre-title" num="01" title={t(locale).nav.about} />
+    <div class="grid">
+      <div class="text reveal">
+        {about.paragraphs.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+      {about.stats.length > 0 && (
+        <dl class="stats reveal">
+          {about.stats.map((stat) => (
+            <div class="stat">
+              <dt>{stat.label}</dt>
+              <dd class="mono">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .text {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 40rem;
+    color: var(--text-muted);
+    font-size: var(--step-1);
+  }
+
+  .text p:first-child {
+    color: var(--text);
+  }
+
+  .stats {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-1);
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-sm) var(--radius) var(--radius) var(--radius-sm);
+    background: var(--surface);
+  }
+
+  dd {
+    color: var(--text);
+    font-size: var(--step-3);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  dt {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+
+  @media (min-width: 60rem) {
+    .grid {
+      grid-template-columns: 1.6fr 1fr;
+    }
+  }
+</style>

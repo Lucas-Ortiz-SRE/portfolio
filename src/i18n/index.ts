@@ -43,7 +43,7 @@ export interface UiStrings {
     learning: string;
   };
   certifications: { verify: string; issuedIn: string };
-  projects: { status: Record<ProjectStatus, string>; open: string };
+  projects: { title: string; status: Record<ProjectStatus, string>; open: string };
   contact: { email: string };
   footer: { backToTop: string; rights: string; builtWith: string };
   notFound: { title: string; text: string; home: string };
@@ -93,6 +93,7 @@ export const ui: Record<Locale, UiStrings> = {
     },
     certifications: { verify: 'Verificar no Credly', issuedIn: 'Emitida em' },
     projects: {
+      title: 'Projetos & Conteúdo',
       status: { 'in-progress': 'Em andamento', done: 'Concluído' },
       open: 'Abrir',
     },

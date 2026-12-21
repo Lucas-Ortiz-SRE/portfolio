@@ -1,0 +1,160 @@
+---
+import type { Shared, TechCategoryId } from '../data/schema';
+import type { Locale } from '../i18n';
+import { t } from '../i18n';
+import BrandIcon from './BrandIcon.astro';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  locale: Locale;
+  shared: Shared;
+}
+
+const { locale, shared } = Astro.props;
+const strings = t(locale);
+const order: TechCategoryId[] = [
+  'cloud',
+  'iac',
+  'containers',
+  'cicd',
+  'observability',
+  'os',
+  'scripting',
+];
+const groups = order
+  .map((id) => ({ id, label: strings.tech.categories[id], items: shared.tech[id] ?? [] }))
+  .filter((group) => group.items.length > 0);
+---
+
+<section id="tecnologias" class="section" aria-labelledby="tecnologias-title">
+  <div class="container">
+    <SectionHeading id="tecnologias-title" num="03" title={strings.nav.tech} />
+
+    <ul class="legend mono reveal" role="list">
+      <li>
+        <span class="swatch daily" aria-hidden="true"></span>
+        {strings.tech.daily}
+      </li>
+      <li>
+        <span class="swatch learning" aria-hidden="true"></span>
+        {strings.tech.learning}
+      </li>
+    </ul>
+
+    <div class="groups">
+      {groups.map((group) => (
+        <section class="group reveal" aria-labelledby={`tech-${group.id}`}>
+          <h3 id={`tech-${group.id}`} class="mono">
+            {group.label}
+          </h3>
+          <ul class="chips" role="list">
+            {group.items.map((tech) => (
+              <li class:list={['chip', tech.level]}>
+                <BrandIcon slug={tech.icon} class="chip-icon" />
+                <span>{tech.name}</span>
+                {tech.level === 'learning' && (
+                  <span class="visually-hidden">({strings.tech.learning})</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin-bottom: var(--space-6);
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .swatch {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 4px;
+  }
+
+  .swatch.daily {
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .swatch.learning {
+    border: 1px dashed var(--secondary);
+  }
+
+  .groups {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+
+  .group {
+    padding: var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  h3 {
+    margin-bottom: var(--space-4);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-elev);
+    font-size: var(--step--1);
+    font-weight: 500;
+  }
+
+  .chip.daily {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  }
+
+  .chip.daily :global(.chip-icon) {
+    color: var(--accent);
+  }
+
+  .chip.learning {
+    border-style: dashed;
+    border-color: var(--secondary);
+    background: var(--secondary-soft);
+  }
+
+  .chip.learning :global(.chip-icon) {
+    color: var(--secondary);
+  }
+
+  .chip :global(.chip-icon) {
+    width: 1rem;
+    height: 1rem;
+  }
+</style>

@@ -1,0 +1,373 @@
+---
+import { Image } from 'astro:assets';
+import type { Shared } from '../data/schema';
+import type { Locale } from '../i18n';
+import { formatYearMonth, getContent, t } from '../i18n';
+import { getLogo } from '../lib/assets';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  locale: Locale;
+  shared: Shared;
+}
+
+const { locale, shared } = Astro.props;
+const content = getContent(locale);
+const strings = t(locale);
+
+const items = shared.experiences.map((exp) => {
+  const text = content.experiences[exp.id];
+  if (!text) throw new Error(`Falta o texto da experiência "${exp.id}" em ${locale}.`);
+  const start = exp.start ? formatYearMonth(exp.start, locale) : null;
+  const end = exp.current
+    ? strings.experience.present
+    : exp.end
+      ? formatYearMonth(exp.end, locale)
+      : null;
+  return {
+    ...exp,
+    ...text,
+    start,
+    end,
+    startIso: exp.start,
+    logoImage: getLogo(exp.logo),
+    monogram: exp.company
+      .split(/\s+/)
+      .map((w) => w[0])
+      .join('')
+      .slice(0, 2),
+  };
+});
+---
+
+<section id="trajetoria" class="section" aria-labelledby="trajetoria-title">
+  <div class="container">
+    <SectionHeading id="trajetoria-title" num="02" title={strings.nav.experience} />
+
+    <ol class="timeline" role="list">
+      {items.map((item) => (
+        <li class:list={['item', 'reveal', { 'is-current': item.current }]}>
+          <p class="period mono">
+            {item.start ? (
+              <>
+                <time datetime={item.startIso ?? undefined}>{item.start}</time>
+                <span class="to">
+                  <span aria-hidden="true">→ </span>
+                  {item.end ?? strings.experience.periodTodo}
+                </span>
+              </>
+            ) : (
+              <span class="todo">{strings.experience.periodTodo}</span>
+            )}
+          </p>
+
+          <span class="dot" aria-hidden="true" />
+
+          <article class="card">
+            <header class="card-head">
+              <span class="logo">
+                {item.logoImage ? (
+                  <Image src={item.logoImage} alt="" width={48} height={48} />
+                ) : (
+                  <span class="monogram mono" aria-hidden="true">
+                    {item.monogram}
+                  </span>
+                )}
+              </span>
+              <div>
+                <h3>
+                  {item.company}
+                  {item.current && <span class="badge">{strings.experience.current}</span>}
+                </h3>
+                <p class="role">
+                  {item.role}
+                  {item.team && <span class="team"> · {item.team}</span>}
+                </p>
+              </div>
+            </header>
+
+            {item.description && <p class="description">{item.description}</p>}
+
+            {item.highlights.length > 0 && (
+              <ul class="highlights">
+                {item.highlights.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+            )}
+
+            {item.tags.length > 0 && (
+              <ul class="tags" role="list">
+                {item.tags.map((tag) => (
+                  <li class="tag">{tag}</li>
+                ))}
+              </ul>
+            )}
+          </article>
+        </li>
+      ))}
+    </ol>
+
+    {content.education.length > 0 && (
+      <div class="education reveal">
+        <h3 class="mono">{strings.experience.education}</h3>
+        <ul role="list">
+          {content.education.map((ed) => (
+            <li>
+              <strong>{ed.course}</strong>
+              <span>{ed.institution}</span>
+              <span class="mono">{ed.period}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .timeline {
+    position: relative;
+    display: grid;
+    gap: var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Trilho vertical */
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.4375rem;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), var(--border-strong) 30%, transparent);
+  }
+
+  .item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    padding-left: var(--space-6);
+  }
+
+  .dot {
+    position: absolute;
+    top: 0.35rem;
+    left: 0;
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 2px solid var(--bg);
+    border-radius: 50%;
+    background: var(--border-strong);
+    box-shadow: 0 0 0 1px var(--border-strong);
+  }
+
+  .is-current .dot {
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .is-current .dot {
+      animation: pulse 2.4s var(--ease) infinite;
+    }
+  }
+
+  @keyframes pulse {
+    50% {
+      box-shadow: 0 0 0 8px transparent;
+    }
+  }
+
+  .period {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-2);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+
+  .is-current .period time {
+    color: var(--accent);
+  }
+
+  .card {
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition:
+      border-color 0.25s var(--ease),
+      transform 0.25s var(--ease);
+  }
+
+  .card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .card-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .logo {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-elev);
+  }
+
+  .logo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .monogram {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    font-size: var(--step-2);
+    font-weight: 700;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: var(--ok-soft);
+    color: var(--ok);
+    font: 600 0.72rem / 1.5 var(--font-mono);
+    letter-spacing: 0.02em;
+  }
+
+  .badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .role {
+    margin-top: 0.15rem;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .team {
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .description {
+    margin-top: var(--space-4);
+    color: var(--text-muted);
+  }
+
+  .highlights {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+    padding-left: 1.1rem;
+    color: var(--text-muted);
+  }
+
+  .highlights li::marker {
+    color: var(--accent);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+  }
+
+  .education {
+    margin-top: var(--space-7);
+    padding-left: var(--space-6);
+  }
+
+  .education h3 {
+    margin-bottom: var(--space-3);
+    color: var(--accent);
+    font-size: var(--step--1);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .education li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    padding-block: var(--space-2);
+    color: var(--text-muted);
+  }
+
+  .education strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* Desktop: coluna de datas | trilho | conteúdo (como na referência) */
+  @media (min-width: 48rem) {
+    .card {
+      padding: var(--space-5);
+    }
+
+    .card-head {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .timeline::before {
+      left: calc(9rem + var(--space-5) + 0.4375rem);
+    }
+
+    .item {
+      grid-template-columns: 9rem 1fr;
+      gap: var(--space-5);
+      padding-left: 0;
+    }
+
+    .item > .card {
+      margin-left: var(--space-6);
+    }
+
+    .period {
+      flex-direction: column;
+      align-items: flex-end;
+      padding-top: 0.2rem;
+      text-align: right;
+    }
+
+    .dot {
+      left: calc(9rem + var(--space-5));
+    }
+
+    .education {
+      padding-left: calc(9rem + var(--space-5) + var(--space-6));
+    }
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+interface Props {
+  id: string;
+  num: string;
+  title: string;
+}
+const { id, num, title } = Astro.props;
+---
+
+<div class="heading reveal">
+  <h2 id={id}>
+    <span class="num mono" aria-hidden="true">
+      {num} /
+    </span>
+    {title}
+  </h2>
+  <span class="rule" aria-hidden="true"></span>
+</div>
+
+<style>
+  .heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    margin-bottom: var(--space-7);
+  }
+
+  h2 {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    font-size: var(--step-3);
+    font-weight: 700;
+  }
+
+  .num {
+    color: var(--accent);
+    font-size: 0.45em;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .rule {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border-strong), transparent);
+  }
+</style>

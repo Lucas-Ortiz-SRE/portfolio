@@ -99,6 +99,8 @@ export const localeContentSchema = z.object({
   }),
   about: z.object({
     paragraphs: z.array(z.string()).min(1).max(4),
+    /** Números de destaque (curtos). */
+    stats: z.array(z.object({ value: z.string(), label: z.string() })).max(4),
   }),
   experiences: z.record(
     z.string(),
