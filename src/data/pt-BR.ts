@@ -24,7 +24,7 @@ const content: LocaleContent = {
     paragraphs: [
       'Sou Site Reliability Engineer no PagBank, no time de Engenharia de Confiabilidade, onde trabalho para manter serviços financeiros disponíveis, observáveis e seguros.',
       'Antes, na CloudDog, uma consultoria especializada em AWS, entrei como estagiário e me tornei SRE. Cuidei de ambientes de missão crítica de mais de 50 contas de clientes, do provisionamento com infraestrutura como código ao plantão 24/7, e treinei mais de 10 estagiários de DevOps.',
-      'Sou formado em Análise e Desenvolvimento de Sistemas e tenho quatro certificações em AWS e FinOps. Hoje aprofundo meus estudos em Kubernetes e Linux, com a meta de conquistar o título Kubestronaut.',
+      'Sou formado em Análise e Desenvolvimento de Sistemas e tenho certificações em AWS e FinOps. Hoje aprofundo meus estudos em Kubernetes e Linux, com a meta de conquistar o título Kubestronaut.',
     ],
     stats: [
       { value: '50+', label: 'contas AWS de clientes em ambientes de missão crítica' },
