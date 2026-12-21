@@ -5,6 +5,7 @@
 //   private/logos/<nome>.(png|jpg|svg|...)  -> src/assets/logos/<nome>.png
 //   private/badges/<nome>.(png|jpg|svg|...) -> src/assets/badges/<nome>.png
 //   private/tech/<nome>.(png|jpg|svg|...)   -> src/assets/tech/<nome>.png
+//   private/projects/<nome>.(png|jpg|...)   -> src/assets/projects/<nome>.png
 //   private/cv.pdf                          -> public/lucas-ortiz-cv.pdf (precisa de pdf-lib)
 //
 // Uso: npm run images
@@ -65,6 +66,7 @@ for (const [from, to] of [
   [join(PRIVATE, 'logos'), 'src/assets/logos'],
   [join(PRIVATE, 'badges'), 'src/assets/badges'],
   [join(PRIVATE, 'tech'), 'src/assets/tech'],
+  [join(PRIVATE, 'projects'), 'src/assets/projects'],
 ]) {
   for (const file of await listImages(from)) {
     await mkdir(to, { recursive: true });

@@ -90,7 +90,7 @@ export const ui: Record<Locale, UiStrings> = {
     certifications: { verify: 'Verificar no Credly', issuedIn: 'Emitida em' },
     projects: {
       title: 'Projetos & Conteúdo',
-      status: { 'in-progress': 'Em andamento', done: 'Concluído' },
+      status: { 'in-progress': 'Em andamento', 'coming-soon': 'Em breve', done: 'Concluído' },
       open: 'Abrir',
     },
     contact: { email: 'E-mail' },

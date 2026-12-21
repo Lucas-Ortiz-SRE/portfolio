@@ -1,7 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import type { Shared } from '../data/schema';
 import type { Locale } from '../i18n';
 import { getContent, t } from '../i18n';
+import { getProjectImage } from '../lib/assets';
 import ExternalLink from './ExternalLink.astro';
 import SectionHeading from './SectionHeading.astro';
 import UiIcon from './UiIcon.astro';
@@ -18,7 +20,7 @@ const strings = t(locale);
 const projects = shared.projects.map((project) => {
   const text = content.projects[project.id];
   if (!text) throw new Error(`Falta o texto do projeto "${project.id}" em ${locale}.`);
-  return { ...project, ...text };
+  return { ...project, ...text, image: getProjectImage(project.image) };
 });
 ---
 
@@ -32,6 +34,9 @@ const projects = shared.projects.map((project) => {
           <span class:list={['status', 'mono', project.status]}>
             {strings.projects.status[project.status]}
           </span>
+          {project.image && (
+            <Image class="logo" src={project.image} alt="" width={144} loading="lazy" />
+          )}
           <h3>
             {project.url ? (
               <ExternalLink class="stretched" href={project.url}>
@@ -95,6 +100,17 @@ const projects = shared.projects.map((project) => {
   .status.done {
     background: var(--ok-soft);
     color: var(--ok);
+  }
+
+  .status.coming-soon {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .logo {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: var(--radius-sm);
   }
 
   h3 {

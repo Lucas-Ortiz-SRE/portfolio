@@ -77,6 +77,11 @@ const content: LocaleContent = {
       name: 'Jornada Kubestronaut',
       description: 'Rumo às cinco certificações Kubernetes da CNCF: KCNA, KCSA, CKA, CKAD e CKS.',
     },
+    kubetux: {
+      name: 'KubeTux',
+      description:
+        'Meu canal no YouTube sobre Linux, containers, Kubernetes, observabilidade e cloud, com exemplos práticos do dia a dia de SRE e DevOps.',
+    },
   },
   contact: {
     title: 'Vamos conversar?',

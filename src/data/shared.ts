@@ -121,17 +121,11 @@ const shared: Shared = {
       credlyUrl: 'https://www.credly.com/badges/52bace39-3132-43de-9081-67df71d3bfd1',
       badge: 'finops-practitioner',
     },
-    {
-      id: 'aws-incident-response',
-      name: 'AWS Incident Response Demonstrated',
-      issuer: 'Amazon Web Services',
-      year: 2026,
-      credlyUrl: 'https://www.credly.com/badges/c4d977e9-612a-41e8-bf14-00f48aa2e38e',
-      badge: 'aws-incident-response',
-    },
   ],
   projects: [
-    { id: 'kubestronaut', url: null, status: 'in-progress' },
+    { id: 'kubestronaut', url: null, status: 'in-progress', image: null },
+    // TODO: link do canal quando estiver no ar.
+    { id: 'kubetux', url: null, status: 'coming-soon', image: 'kubetux' },
     // TODO: projetos e conteúdos (repositórios, artigos, palestras)
   ],
 };

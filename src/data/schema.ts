@@ -63,7 +63,7 @@ export const certificationSchema = z.object({
   badge: z.string().nullable(),
 });
 
-export const projectStatus = z.enum(['in-progress', 'done']);
+export const projectStatus = z.enum(['in-progress', 'coming-soon', 'done']);
 
 export const sharedSchema = z.object({
   name: z.string(),
@@ -78,6 +78,8 @@ export const sharedSchema = z.object({
       id: z.string(),
       url: optionalUrl,
       status: projectStatus,
+      /** Nome do arquivo em src/assets/projects/ (sem extensão), ou null. */
+      image: z.string().nullable(),
     }),
   ),
 });
