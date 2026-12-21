@@ -100,8 +100,16 @@ Com a foto em `src/assets/photo/profile.jpg`, o hero passa a mostrá-la automati
 
 O site é estático (o build gera `dist/`) e vai para o **GitHub Pages**, em <https://lucas-ortiz-engineer.github.io>.
 
-- **Produção:** branch `main`, em `/`. **Dev:** branch `dev`, em <https://lucas-ortiz-engineer.github.io/np/> (público, mas com `noindex`). Novidades vão primeiro para a `dev` e só entram na `main` depois de aprovadas.
-- O `.github/workflows/ci.yml` publica a cada push na `main` ou na `dev`, só depois de build, audit e gitleaks passarem. As duas versões vão no mesmo pacote; a branch que não recebeu o push entra na última versão que passou no CI. Não há token guardado: a autenticação é por OIDC.
+- Três ambientes, cada um em uma branch. O `np` e o `dev` são públicos, mas têm `noindex`:
+
+  | Branch | Endereço                                      | Para quê                             |
+  | ------ | --------------------------------------------- | ------------------------------------ |
+  | `main` | <https://lucas-ortiz-engineer.github.io>      | Produção                             |
+  | `np`   | <https://lucas-ortiz-engineer.github.io/np/>  | O que está pronto para ir à produção |
+  | `dev`  | <https://lucas-ortiz-engineer.github.io/dev/> | Experimentos e repaginação           |
+
+- O `.github/workflows/ci.yml` publica a cada push em uma delas, só depois de build, audit e gitleaks passarem. Tudo vai no mesmo pacote; as branches que não receberam o push entram na última versão que passou no CI. Faça um push por vez: com vários na fila, o GitHub cancela os do meio.
+- Para testar um ambiente localmente: `npm run build -- --base /dev/`. Não há token guardado: a autenticação é por OIDC.
 - Para esse endereço, o repositório precisa se chamar `lucas-ortiz-engineer.github.io`, com **Settings → Pages → Source: GitHub Actions**. Enquanto o Pages não estiver ativado, o job de deploy é pulado.
 
 O GitHub Pages **não permite headers HTTP customizados**, então `public/_headers` é ignorado lá:
