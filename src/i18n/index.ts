@@ -2,7 +2,7 @@ import ptBR from '../data/pt-BR';
 import type { LocaleContent, ProjectStatus, TechCategoryId } from '../data/schema';
 
 /**
- * Idiomas do site. PT-BR é o padrão (servido na raiz; em "/np/" no ambiente de dev).
+ * Idiomas do site. PT-BR é o padrão (servido na raiz; em "/np/" e "/dev/" nos ambientes de teste).
  * en-US, en-GB e es entram depois que o PT-BR estiver finalizado.
  */
 const base = import.meta.env.BASE_URL;

@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, dev]
+    branches: [main, np, dev]
   pull_request:
   workflow_dispatch:
 
@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
 
-# main e dev publicam o mesmo site (/ e /np/), então rodam um de cada vez e sem
+# main, np e dev publicam o mesmo site (/, /np/ e /dev/), então rodam um de cada vez e sem
 # cancelar o que está em andamento. PRs cancelam a execução anterior do mesmo PR.
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('ci-{0}', github.ref) || 'pages' }}
@@ -100,13 +100,14 @@ jobs:
           GITLEAKS_ENABLE_COMMENTS: false
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
 
-  # O GitHub Pages publica um único pacote por repositório: main em / e dev em /np/.
-  # A branch que recebeu o push entra na versão atual (já checada acima); a outra entra
-  # na última versão que passou no CI, para uma nunca publicar código quebrado da outra.
+  # O GitHub Pages publica um único pacote por repositório: main em /, np em /np/ e
+  # dev em /dev/. A branch que recebeu o push entra na versão atual (já checada acima);
+  # as outras entram na última versão que passou no CI, para uma nunca publicar código
+  # quebrado da outra.
   package:
-    name: Montar o site (produção + dev)
+    name: Montar o site (produção, np e dev)
     needs: [build, audit, gitleaks]
-    if: contains(fromJSON('["refs/heads/main", "refs/heads/dev"]'), github.ref) && github.event.repository.has_pages
+    if: contains(fromJSON('["refs/heads/main", "refs/heads/np", "refs/heads/dev"]'), github.ref) && github.event.repository.has_pages
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -120,26 +121,32 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           # --event push é essencial: sem ele, um PR de fork com uma branch chamada
-          # "main" ou "dev" poderia ter o código dele publicado aqui.
-          last_ok() {
-            gh run list --workflow ci.yml --branch "$1" --event push --status success --limit 1 \
-              --json headSha --jq '.[0].headSha // empty'
-          }
-          if [ "$GITHUB_REF_NAME" = main ]; then
-            prod=$GITHUB_SHA
-            dev=$(last_ok dev)
-          else
-            prod=$(last_ok main)
-            dev=$GITHUB_SHA
-          fi
-          [ -n "$prod" ] || { echo "::error::Nenhuma versão aprovada da main"; exit 1; }
-          echo "prod=$prod" >> "$GITHUB_OUTPUT"
-          echo "dev=$dev" >> "$GITHUB_OUTPUT"
+          # "main", "np" ou "dev" poderia ter o código dele publicado aqui.
+          for branch in main np dev; do
+            if [ "$GITHUB_REF_NAME" = "$branch" ]; then
+              sha=$GITHUB_SHA
+            else
+              sha=$(gh run list --workflow ci.yml --branch "$branch" --event push \
+                --status success --limit 1 --json headSha --jq '.[0].headSha // empty')
+            fi
+            if [ "$branch" = main ] && [ -z "$sha" ]; then
+              echo "::error::Nenhuma versão aprovada da main"
+              exit 1
+            fi
+            echo "$branch=$sha" >> "$GITHUB_OUTPUT"
+          done
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ steps.refs.outputs.prod }}
-          path: prod
+          ref: ${{ steps.refs.outputs.main }}
+          path: main
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.refs.outputs.np != ''
+        with:
+          ref: ${{ steps.refs.outputs.np }}
+          path: np
           persist-credentials: false
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -151,18 +158,20 @@ jobs:
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: prod/.nvmrc
+          node-version-file: main/.nvmrc
           cache: npm
           cache-dependency-path: '*/package-lock.json'
 
       - name: Build da produção
-        working-directory: prod
+        working-directory: main
         run: npm ci && npm run build && cp -r dist ../_site
 
-      - name: Build do dev
-        if: steps.refs.outputs.dev != ''
-        working-directory: dev
-        run: npm ci && npm run build:dev && cp -r dist ../_site/np
+      - name: Build do np e do dev
+        run: |
+          for env in np dev; do
+            [ -d "$env" ] || continue
+            (cd "$env" && npm ci && npm run build -- --base "/$env/" && cp -r dist "../_site/$env")
+          done
 
       - name: Links internos do pacote
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0

@@ -9,8 +9,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/check-no-inline.mjs",
-    "build:dev": "astro build --base /np/ && node scripts/check-no-inline.mjs",
+    "build": "astro build",
+    "postbuild": "node scripts/check-no-inline.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",

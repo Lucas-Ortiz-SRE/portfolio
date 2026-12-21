@@ -14,7 +14,7 @@ interface Props {
 
 const { locale, title, description } = Astro.props;
 const base = import.meta.env.BASE_URL;
-// O ambiente de dev (/np/) nunca deve aparecer em buscadores.
+// Os ambientes de teste (/np/ e /dev/) nunca devem aparecer em buscadores.
 const noindex = Astro.props.noindex || base !== '/';
 
 // O GitHub Pages não permite headers HTTP, então a CSP vai em <meta>. Só no build:
