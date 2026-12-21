@@ -100,13 +100,15 @@ Com a foto em `src/assets/photo/profile.jpg`, o hero passa a mostrá-la automati
 
 O site é estático (o build gera `dist/`) e vai para o **GitHub Pages**, em <https://lucas-ortiz-engineer.github.io>.
 
-- Três ambientes, cada um em uma branch. O `np` e o `dev` são públicos, mas têm `noindex`:
+- Quatro ambientes, cada um em uma branch. `np`, `dev` e `qa` são públicos, mas têm `noindex`:
 
   | Branch | Endereço                                      | Para quê                             |
   | ------ | --------------------------------------------- | ------------------------------------ |
   | `main` | <https://lucas-ortiz-engineer.github.io>      | Produção                             |
   | `np`   | <https://lucas-ortiz-engineer.github.io/np/>  | O que está pronto para ir à produção |
   | `dev`  | <https://lucas-ortiz-engineer.github.io/dev/> | Experimentos e repaginação           |
+
+| `qa` | <https://lucas-ortiz-engineer.github.io/qa/> | Testes de ideias antes de irem para a `dev` |
 
 - O `.github/workflows/ci.yml` publica a cada push em uma delas, só depois de build, audit e gitleaks passarem. Tudo vai no mesmo pacote; as branches que não receberam o push entram na última versão que passou no CI. Faça um push por vez: com vários na fila, o GitHub cancela os do meio.
 - Para testar um ambiente localmente: `npm run build -- --base /dev/`. Não há token guardado: a autenticação é por OIDC.

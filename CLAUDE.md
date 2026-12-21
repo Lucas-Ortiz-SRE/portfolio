@@ -43,7 +43,7 @@ npm run images        # trata as imagens de private/ (remove metadados) para src
 
 - Etapas pequenas, **um commit por etapa**, mensagens em Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `ci:`, `refactor:`, `style:`, `test:`).
 - Toda mudança vai para o repositório no GitHub (conta `lucas-ortiz-engineer`).
-- `main` é produção (`/`), `np` é o que está pronto para ir à produção (`/np/`) e `dev` é para experimentos (`/dev/`). `np` e `dev` têm `noindex`. Nada vai para a `main` sem o Lucas aprovar. Links internos sempre com `import.meta.env.BASE_URL`.
+- `main` é produção (`/`), `np` é o que está pronto para ir à produção (`/np/`) `dev` é a repaginação (`/dev/`) e `qa` é onde as ideias são testadas antes de irem para a `dev` (`/qa/`). Só a `main` não tem `noindex`. Nada vai para a `main` sem o Lucas aprovar. Links internos sempre com `import.meta.env.BASE_URL`.
 - Antes de commitar: `npm run validate`. O hook de pre-commit roda o gitleaks.
 - GitHub Actions: `permissions` mínimas e actions fixadas por SHA de commit (com a versão em comentário).
 - Acessibilidade: WCAG 2.2 AA, um único `h1`, foco visível, `prefers-reduced-motion` respeitado.

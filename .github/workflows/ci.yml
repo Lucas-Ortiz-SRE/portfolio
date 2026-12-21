@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, np, dev]
+    branches: [main, np, dev, qa]
   pull_request:
   workflow_dispatch:
 
@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
 
-# main, np e dev publicam o mesmo site (/, /np/ e /dev/), então rodam um de cada vez e sem
+# main, np, dev e qa publicam o mesmo site, então rodam um de cada vez e sem
 # cancelar o que está em andamento. PRs cancelam a execução anterior do mesmo PR.
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('ci-{0}', github.ref) || 'pages' }}
@@ -100,14 +100,14 @@ jobs:
           GITLEAKS_ENABLE_COMMENTS: false
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
 
-  # O GitHub Pages publica um único pacote por repositório: main em /, np em /np/ e
-  # dev em /dev/. A branch que recebeu o push entra na versão atual (já checada acima);
+  # O GitHub Pages publica um único pacote por repositório: main em /, e np,
+  # dev e qa em /np/, /dev/ e /qa/. A branch que recebeu o push entra na versão atual (já checada acima);
   # as outras entram na última versão que passou no CI, para uma nunca publicar código
   # quebrado da outra.
   package:
-    name: Montar o site (produção, np e dev)
+    name: Montar o site (produção e testes)
     needs: [build, audit, gitleaks]
-    if: contains(fromJSON('["refs/heads/main", "refs/heads/np", "refs/heads/dev"]'), github.ref) && github.event.repository.has_pages
+    if: contains(fromJSON('["refs/heads/main", "refs/heads/np", "refs/heads/dev", "refs/heads/qa"]'), github.ref) && github.event.repository.has_pages
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -121,8 +121,8 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           # --event push é essencial: sem ele, um PR de fork com uma branch chamada
-          # "main", "np" ou "dev" poderia ter o código dele publicado aqui.
-          for branch in main np dev; do
+          # "main" ou "dev" poderia ter o código dele publicado aqui.
+          for branch in main np dev qa; do
             if [ "$GITHUB_REF_NAME" = "$branch" ]; then
               sha=$GITHUB_SHA
             else
@@ -156,6 +156,13 @@ jobs:
           path: dev
           persist-credentials: false
 
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.refs.outputs.qa != ''
+        with:
+          ref: ${{ steps.refs.outputs.qa }}
+          path: qa
+          persist-credentials: false
+
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: main/.nvmrc
@@ -166,9 +173,9 @@ jobs:
         working-directory: main
         run: npm ci && npm run build && cp -r dist ../_site
 
-      - name: Build do np e do dev
+      - name: Build dos ambientes de teste
         run: |
-          for env in np dev; do
+          for env in np dev qa; do
             [ -d "$env" ] || continue
             (
               cd "$env"
