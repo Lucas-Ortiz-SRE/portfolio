@@ -12,7 +12,7 @@ const shared: Shared = {
   location: 'São Paulo, Brasil',
   links: {
     linkedin: 'https://www.linkedin.com/in/ortiz-cloud',
-    github: 'https://github.com/Lucas-Ortiz-SRE',
+    github: 'https://github.com/lucas-ortiz-engineer',
     // TODO: e-mail alias dedicado ao site (ou deixar null para esconder).
     email: null,
     // TODO: currículo em PDF tratado (ex.: '/lucas-ortiz-cv.pdf') ou null para esconder o botão.

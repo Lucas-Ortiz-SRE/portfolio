@@ -36,13 +36,13 @@ npm run images        # trata as imagens de private/ (remove metadados) para src
 - `src/i18n/`: idiomas suportados e rótulos de interface. O site é PT-BR primeiro; en-US, en-GB e es virão depois que o PT-BR estiver pronto.
 - `src/components/`: um componente por seção, sem texto fixo (tudo vem de `src/data`).
 - `src/styles/tokens.css`: cores, tipografia e espaçamentos (temas claro e escuro). `src/styles/global.css`: base, utilitários e animações.
-- `public/_headers`: headers de segurança (Cloudflare Pages). `public/.well-known/security.txt`.
+- `public/_headers`: headers de segurança, usados pelo `npm run serve` (o GitHub Pages os ignora; lá a CSP vem do `<meta>` no layout, então mude os dois juntos). `public/.well-known/security.txt`.
 - `scripts/`: utilitários de build e de imagem.
 
 ## Fluxo de trabalho
 
 - Etapas pequenas, **um commit por etapa**, mensagens em Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `ci:`, `refactor:`, `style:`, `test:`).
-- Toda mudança vai para o repositório no GitHub (`Lucas-Ortiz-SRE/portfolio`).
+- Toda mudança vai para o repositório no GitHub (conta `lucas-ortiz-engineer`).
 - Antes de commitar: `npm run validate`. O hook de pre-commit roda o gitleaks.
 - GitHub Actions: `permissions` mínimas e actions fixadas por SHA de commit (com a versão em comentário).
 - Acessibilidade: WCAG 2.2 AA, um único `h1`, foco visível, `prefers-reduced-motion` respeitado.
