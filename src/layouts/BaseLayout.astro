@@ -12,7 +12,11 @@ interface Props {
   noindex?: boolean;
 }
 
-const { locale, title, description, noindex = false } = Astro.props;
+const { locale, title, description } = Astro.props;
+const base = import.meta.env.BASE_URL;
+// O ambiente de dev (/np/) nunca deve aparecer em buscadores.
+const noindex = Astro.props.noindex || base !== '/';
+
 // O GitHub Pages não permite headers HTTP, então a CSP vai em <meta>. Só no build:
 // o servidor de dev do Astro usa scripts e estilos inline. (frame-ancestors não
 // funciona por <meta>; continua em public/_headers para hospedagens com headers.)
@@ -22,7 +26,7 @@ const csp = import.meta.env.PROD
 
 const site = Astro.site;
 const canonical = new URL(Astro.url.pathname, site).href;
-const ogImage = new URL('/og.png', site).href;
+const ogImage = new URL(`${base}og.png`, site).href;
 const content = getContent(locale);
 const current = shared.experiences.find((e) => e.current);
 
@@ -72,9 +76,9 @@ const jsonLd = {
       </>
     )}
 
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+    <link rel="sitemap" href={`${base}sitemap.xml`} />
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="profile" />
@@ -95,7 +99,7 @@ const jsonLd = {
     <!-- Dados estruturados: bloco de dados, não é executado (a CSP não se aplica). -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <!-- Único JS do site: aplica o tema salvo antes da primeira pintura. -->
-    <script is:inline src="/theme.js"></script>
+    <script is:inline src={`${base}theme.js`}></script>
   </head>
   <body>
     <SkipLink label={t(locale).skipToContent} />

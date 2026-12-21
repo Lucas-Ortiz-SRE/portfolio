@@ -2,11 +2,13 @@ import ptBR from '../data/pt-BR';
 import type { LocaleContent, ProjectStatus, TechCategoryId } from '../data/schema';
 
 /**
- * Idiomas do site. PT-BR é o padrão (servido na raiz "/").
+ * Idiomas do site. PT-BR é o padrão (servido na raiz; em "/np/" no ambiente de dev).
  * en-US, en-GB e es entram depois que o PT-BR estiver finalizado.
  */
+const base = import.meta.env.BASE_URL;
+
 export const locales = {
-  'pt-BR': { label: 'Português (Brasil)', short: 'PT', path: '/', ogLocale: 'pt_BR' },
+  'pt-BR': { label: 'Português (Brasil)', short: 'PT', path: base, ogLocale: 'pt_BR' },
 } as const;
 
 export type Locale = keyof typeof locales;
