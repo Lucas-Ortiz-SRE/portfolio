@@ -82,7 +82,7 @@ const badges = shared.certifications.flatMap((cert) => {
           alt={hero.photoAlt}
           formats={['avif', 'webp']}
           widths={[320, 480, 640, 784]}
-          sizes="(min-width: 28rem) 25rem, 90vw"
+          sizes="(min-width: 28rem) 34rem, 125vw"
           loading="eager"
           fetchpriority="high"
         />
@@ -189,11 +189,17 @@ const badges = shared.certifications.flatMap((cert) => {
     border-radius: 999px 999px 0 0;
   }
 
+  .portrait :global(picture) {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 999px 999px 0 0;
+  }
+
+  /* Zoom no rosto: o corte termina acima dos logos da camiseta. */
   .portrait :global(img) {
     width: 100%;
-    aspect-ratio: 4 / 5;
-    border-radius: 999px 999px 0 0;
-    object-fit: cover;
+    transform: scale(1.44);
+    transform-origin: 49% 6%;
   }
 
   .facts {
