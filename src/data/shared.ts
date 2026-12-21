@@ -50,7 +50,10 @@ const shared: Shared = {
       { name: 'Terraform', logo: 'terraform' },
       { name: 'Ansible', logo: 'ansible' },
     ],
-    containers: [{ name: 'Kubernetes', logo: 'kubernetes' }],
+    containers: [
+      { name: 'Kubernetes', logo: 'kubernetes' },
+      { name: 'Docker', logo: 'docker' },
+    ],
     cicd: [
       { name: 'Argo CD', logo: 'argocd' },
       { name: 'Jenkins', logo: 'jenkins' },
