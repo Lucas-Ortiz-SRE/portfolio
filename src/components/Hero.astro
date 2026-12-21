@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { locale, shared } = Astro.props;
-const { hero, about, experiences } = getContent(locale);
+const { hero, experiences } = getContent(locale);
 const strings = t(locale);
 const portrait = getPortrait();
 const [firstName, ...lastNames] = shared.name.split(' ');
@@ -46,6 +46,12 @@ const badges = shared.certifications.flatMap((cert) => {
             </ExternalLink>
           </li>
         )}
+        <li>
+          <a class="btn" href="#resultados">
+            {strings.hero.results}
+            <UiIcon name="arrowDown" />
+          </a>
+        </li>
         {shared.links.github && (
           <li>
             <ExternalLink
@@ -58,12 +64,6 @@ const badges = shared.certifications.flatMap((cert) => {
             </ExternalLink>
           </li>
         )}
-        <li>
-          <a class="btn" href="#contato">
-            <UiIcon name="mail" />
-            {strings.hero.contact}
-          </a>
-        </li>
         {shared.links.resume && (
           <li>
             <a class="btn" href={shared.links.resume} download>
@@ -123,22 +123,12 @@ const badges = shared.certifications.flatMap((cert) => {
       </div>
     </dl>
   </div>
-
-  <div class="strip">
-    <dl class="container stats">
-      {about.stats.map((stat) => (
-        <div>
-          <dt>{stat.label}</dt>
-          <dd>{stat.value}</dd>
-        </div>
-      ))}
-    </dl>
-  </div>
 </section>
 
 <style>
   .hero {
     padding-top: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+    border-bottom: 1px solid var(--border);
   }
 
   .grid {
@@ -209,8 +199,7 @@ const badges = shared.certifications.flatMap((cert) => {
     padding-bottom: var(--space-6);
   }
 
-  .facts dt,
-  .stats dt {
+  .facts dt {
     color: var(--text-muted);
     font-size: var(--step--1);
   }
@@ -240,35 +229,6 @@ const badges = shared.certifications.flatMap((cert) => {
     object-fit: contain;
   }
 
-  .strip {
-    border-block: 1px solid var(--border);
-    background: var(--bg-elev);
-  }
-
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-5);
-    padding-block: var(--space-6);
-  }
-
-  .stats > div {
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
-    gap: var(--space-2);
-  }
-
-  .stats dd {
-    font-family: var(--font-display);
-    font-size: var(--step-3);
-    font-stretch: 112%;
-    font-weight: 750;
-    letter-spacing: -0.02em;
-    line-height: 1;
-    white-space: nowrap;
-  }
-
   /* Abaixo do desktop o retrato se apoia na linha dos dados, que vêm logo depois. */
   @media (max-width: 67.99rem) {
     .grid {
@@ -290,17 +250,6 @@ const badges = shared.certifications.flatMap((cert) => {
       grid-template-columns: repeat(3, auto);
       justify-content: space-between;
       align-content: start;
-    }
-  }
-
-  @media (min-width: 48rem) {
-    .stats {
-      grid-template-columns: repeat(4, auto);
-      justify-content: space-between;
-    }
-
-    .stats > div {
-      max-width: 15rem;
     }
   }
 

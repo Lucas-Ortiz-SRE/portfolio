@@ -34,7 +34,7 @@ const projects = shared.projects.map((project) => {
             {strings.projects.status[project.status]}
           </span>
           {project.image && (
-            <Image class="logo" src={project.image} alt="" width={144} loading="lazy" />
+            <Image class="logo" src={project.image} alt="" width={384} loading="lazy" />
           )}
           <h3>
             {project.url ? (
@@ -47,6 +47,13 @@ const projects = shared.projects.map((project) => {
             )}
           </h3>
           <p>{project.description}</p>
+          {project.tags.length > 0 && (
+            <ul class="tags" role="list">
+              {project.tags.map((tag) => (
+                <li class="tag">{tag}</li>
+              ))}
+            </ul>
+          )}
           {project.url && <UiIcon name="arrowUpRight" class="arrow" />}
         </li>
       ))}
@@ -58,7 +65,6 @@ const projects = shared.projects.map((project) => {
   .grid {
     display: grid;
     gap: var(--space-4);
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
   }
 
   .card {
@@ -68,7 +74,7 @@ const projects = shared.projects.map((project) => {
     gap: var(--space-3);
     padding: var(--space-5);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
     background: var(--surface);
     transition:
       border-color 0.25s var(--ease),
@@ -107,9 +113,9 @@ const projects = shared.projects.map((project) => {
   }
 
   .logo {
-    width: 4.5rem;
-    height: 4.5rem;
-    border-radius: var(--radius-sm);
+    width: 6rem;
+    height: 6rem;
+    border-radius: var(--radius);
   }
 
   h3 {
@@ -131,7 +137,12 @@ const projects = shared.projects.map((project) => {
 
   p {
     color: var(--text-muted);
-    font-size: var(--step--1);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
   }
 
   .card :global(.arrow) {
@@ -141,5 +152,34 @@ const projects = shared.projects.map((project) => {
     width: 1.1rem;
     height: 1.1rem;
     color: var(--text-muted);
+  }
+
+  /* O primeiro projeto (o canal) ganha destaque; os outros empilham ao lado. */
+  @media (min-width: 60rem) {
+    .grid {
+      grid-template-columns: 1.5fr 1fr;
+    }
+
+    .card:first-child {
+      grid-row: span 2;
+      justify-content: flex-end;
+      padding: var(--space-6);
+    }
+
+    .card:first-child .logo {
+      order: -1;
+      width: 13rem;
+      height: 13rem;
+      margin-bottom: auto;
+    }
+
+    .card:first-child h3 {
+      font-size: var(--step-3);
+    }
+
+    .card:first-child p {
+      max-width: 32rem;
+      font-size: var(--step-1);
+    }
   }
 </style>

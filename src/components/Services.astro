@@ -2,7 +2,6 @@
 import type { Shared } from '../data/schema';
 import type { Locale } from '../i18n';
 import { getContent, t } from '../i18n';
-import ExternalLink from './ExternalLink.astro';
 import SectionHeading from './SectionHeading.astro';
 import UiIcon from './UiIcon.astro';
 
@@ -40,17 +39,6 @@ const services = shared.services.map((service) => {
         </li>
       ))}
     </ul>
-
-    {shared.links.linkedin && (
-      <div class="cta reveal">
-        <p>{content.ctaText}</p>
-        <ExternalLink class="btn btn--primary" href={shared.links.linkedin}>
-          {content.ctaButton}
-          <UiIcon name="arrowUpRight" />
-          <span class="visually-hidden">{strings.externalHint}</span>
-        </ExternalLink>
-      </div>
-    )}
   </div>
 </section>
 
@@ -64,22 +52,15 @@ const services = shared.services.map((service) => {
 
   .grid {
     display: grid;
-    gap: var(--space-4);
+    column-gap: var(--space-7);
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   }
 
   .card {
     display: flex;
     gap: var(--space-4);
-    padding: var(--space-5);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-    transition: border-color 0.25s var(--ease);
-  }
-
-  .card:hover {
-    border-color: var(--accent);
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--border);
   }
 
   .icon {
@@ -106,18 +87,5 @@ const services = shared.services.map((service) => {
 
   .card p {
     color: var(--text-muted);
-  }
-
-  .cta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
-    margin-top: var(--space-6);
-  }
-
-  .cta p {
-    font-weight: 600;
   }
 </style>

@@ -133,11 +133,17 @@ const shared: Shared = {
     },
   ],
   projects: [
-    { id: 'kubestronaut', url: null, status: 'in-progress', image: null },
     // TODO: link do canal quando estiver no ar.
-    { id: 'kubetux', url: null, status: 'coming-soon', image: 'kubetux' },
+    { id: 'kubetux', url: null, status: 'coming-soon', image: 'kubetux', tags: [] },
+    {
+      id: 'kubestronaut',
+      url: null,
+      status: 'in-progress',
+      image: null,
+      tags: ['KCNA', 'KCSA', 'CKA', 'CKAD', 'CKS'],
+    },
     // TODO: link do repositório quando for publicado.
-    { id: 'terraform-modules', url: null, status: 'coming-soon', image: null },
+    { id: 'terraform-modules', url: null, status: 'coming-soon', image: null, tags: [] },
     // TODO: projetos e conteúdos (repositórios, artigos, palestras)
   ],
   services: [

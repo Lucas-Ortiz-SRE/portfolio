@@ -1,0 +1,201 @@
+---
+import type { Locale } from '../i18n';
+import { getContent, t } from '../i18n';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { results } = getContent(locale);
+const { deploy } = results;
+const bars = [
+  { ...deploy.before, kind: 'before' },
+  { ...deploy.after, kind: 'after' },
+];
+const longest = Math.max(...bars.map((bar) => bar.minutes));
+---
+
+<section id="resultados" class="section" aria-labelledby="resultados-title">
+  <div class="container">
+    <SectionHeading id="resultados-title" title={t(locale).headings.results} />
+    <p class="intro reveal">{results.intro}</p>
+
+    <ul class="bento" role="list">
+      <li class="tile deploy reveal">
+        <h3>{deploy.title}</h3>
+        <p>{deploy.text}</p>
+        <dl>
+          {bars.map((bar) => (
+            <div class={bar.kind}>
+              <dt>{bar.label}</dt>
+              <dd>
+                {/* SVG em vez de style="": a CSP não aceita estilo inline. */}
+                <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+                  <rect class="bar" width={(bar.minutes / longest) * 100} height="10" />
+                </svg>
+                <span>
+                  {bar.minutes} {deploy.unit}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </li>
+
+      {results.items.map((item) => (
+        <li class="tile reveal">
+          <h3>
+            <span class="value">{item.value}</span> {item.title}
+          </h3>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .intro {
+    max-width: 42rem;
+    margin-bottom: var(--space-6);
+    color: var(--text-muted);
+    font-size: var(--step-1);
+  }
+
+  .bento {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .tile {
+    padding: var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+
+  h3 {
+    font-size: var(--step-1);
+    font-weight: 650;
+  }
+
+  .value {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-stretch: 112%;
+    font-weight: 750;
+    line-height: 1;
+  }
+
+  .tile p {
+    margin-top: var(--space-2);
+    color: var(--text-muted);
+  }
+
+  /* Destaque: a comparação antes/depois em âmbar. */
+  .deploy {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-6);
+    border-color: var(--beam);
+    background: var(--beam);
+    color: #1a1206;
+  }
+
+  .deploy h3 {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-stretch: 112%;
+    font-weight: 750;
+    line-height: 1.05;
+  }
+
+  .deploy p {
+    max-width: 26rem;
+    color: inherit;
+  }
+
+  dl {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: auto;
+    padding-top: var(--space-7);
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    position: relative;
+    margin-top: var(--space-1);
+  }
+
+  svg {
+    width: 100%;
+    height: 3.25rem;
+  }
+
+  rect {
+    fill: #1a1206;
+  }
+
+  .before rect {
+    fill: rgb(26 18 6 / 0.22);
+  }
+
+  dd span {
+    position: absolute;
+    inset: 0 auto 0 var(--space-4);
+    display: flex;
+    align-items: center;
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+
+  .after dd span {
+    inset-inline-start: calc(20% + var(--space-4));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .bar {
+        animation: grow linear both;
+        animation-timeline: var(--timeline-view);
+        animation-range: entry 20% cover 35%;
+        transform-origin: left;
+      }
+    }
+  }
+
+  @keyframes grow {
+    from {
+      transform: scaleX(0.02);
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .bento {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .deploy {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .bento {
+      grid-template-columns: 1.5fr 1fr 1fr;
+    }
+
+    .deploy {
+      grid-column: 1;
+      grid-row: 1 / 3;
+    }
+  }
+</style>

@@ -68,6 +68,9 @@ export const projectStatus = z.enum(['in-progress', 'coming-soon', 'done']);
 /** Ícones de src/lib/icons.ts usados na seção de serviços. */
 export const serviceIcon = z.enum(['architecture', 'finops', 'iac', 'pipeline']);
 
+/** Ícones de src/lib/icons.ts usados nos pilares da seção Sobre. */
+export const pillarIcon = z.enum(['eye', 'pulse', 'pipeline', 'finops']);
+
 export const sharedSchema = z.object({
   name: z.string(),
   /** Apenas a região. Nunca endereço. */
@@ -83,6 +86,8 @@ export const sharedSchema = z.object({
       status: projectStatus,
       /** Nome do arquivo em src/assets/projects/ (sem extensão), ou null. */
       image: z.string().nullable(),
+      /** Etapas ou siglas mostradas no cartão. */
+      tags: z.array(z.string()),
     }),
   ),
   services: z.array(z.object({ id: z.string(), icon: serviceIcon })),
@@ -101,8 +106,21 @@ export const localeContentSchema = z.object({
   }),
   about: z.object({
     paragraphs: z.array(z.string()).min(1).max(4),
-    /** Números de destaque (curtos). */
-    stats: z.array(z.object({ value: z.string(), label: z.string() })).max(4),
+    /** Explicação da profissão para quem não é da área. */
+    plain: z.object({ title: z.string(), text: z.string() }),
+    pillars: z.array(z.object({ icon: pillarIcon, name: z.string(), text: z.string() })).max(4),
+  }),
+  results: z.object({
+    intro: z.string(),
+    /** Comparação antes/depois, desenhada em barras. */
+    deploy: z.object({
+      title: z.string(),
+      text: z.string(),
+      before: z.object({ label: z.string(), minutes: z.number().positive() }),
+      after: z.object({ label: z.string(), minutes: z.number().positive() }),
+      unit: z.string(),
+    }),
+    items: z.array(z.object({ value: z.string(), title: z.string(), text: z.string() })).max(4),
   }),
   experiences: z.record(
     z.string(),
@@ -130,8 +148,6 @@ export const localeContentSchema = z.object({
   services: z.object({
     intro: z.string(),
     items: z.record(z.string(), z.object({ name: z.string(), description: z.string() })),
-    ctaText: z.string(),
-    ctaButton: z.string(),
   }),
   contact: z.object({
     title: z.string(),

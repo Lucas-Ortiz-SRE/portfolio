@@ -24,6 +24,7 @@ export interface UiStrings {
     label: string;
     menu: string;
     about: string;
+    results: string;
     experience: string;
     tech: string;
     certifications: string;
@@ -33,12 +34,12 @@ export interface UiStrings {
   };
   /** Títulos das seções. O trecho entre asteriscos sai na cor de destaque. */
   headings: Record<
-    'about' | 'experience' | 'tech' | 'certifications' | 'projects' | 'services',
+    'about' | 'results' | 'experience' | 'tech' | 'certifications' | 'projects' | 'services',
     string
   >;
   theme: { toggle: string };
   language: { label: string };
-  hero: { linkedin: string; github: string; contact: string; resume: string };
+  hero: { linkedin: string; github: string; results: string; resume: string };
   experience: {
     current: string;
     present: string;
@@ -51,7 +52,7 @@ export interface UiStrings {
   };
   certifications: { verify: string; issuedIn: string };
   projects: { status: Record<ProjectStatus, string>; open: string };
-  contact: { email: string };
+  contact: { email: string; linkedin: string };
   footer: { backToTop: string; rights: string; madeBy: string };
   notFound: { title: string; text: string; home: string };
   externalHint: string;
@@ -65,6 +66,7 @@ export const ui: Record<Locale, UiStrings> = {
       label: 'Navegação principal',
       menu: 'Menu',
       about: 'Sobre',
+      results: 'Resultados',
       experience: 'Trajetória',
       tech: 'Tecnologias',
       certifications: 'Certificações',
@@ -74,6 +76,7 @@ export const ui: Record<Locale, UiStrings> = {
     },
     headings: {
       about: 'Confiabilidade é *o meu trabalho*',
+      results: 'Resultados *que dá para medir*',
       experience: 'Trajetória *profissional*',
       tech: 'Tecnologias *que eu uso*',
       certifications: 'Conhecimento *certificado*',
@@ -85,7 +88,7 @@ export const ui: Record<Locale, UiStrings> = {
     hero: {
       linkedin: 'LinkedIn',
       github: 'GitHub',
-      contact: 'Contato',
+      results: 'Ver resultados',
       resume: 'Baixar currículo',
     },
     experience: {
@@ -111,7 +114,7 @@ export const ui: Record<Locale, UiStrings> = {
       status: { 'in-progress': 'Em andamento', 'coming-soon': 'Em breve', done: 'Concluído' },
       open: 'Abrir',
     },
-    contact: { email: 'E-mail' },
+    contact: { email: 'E-mail', linkedin: 'Falar no LinkedIn' },
     footer: {
       backToTop: 'Voltar ao topo',
       rights: 'Todos os direitos reservados.',

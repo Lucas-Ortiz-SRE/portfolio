@@ -16,9 +16,9 @@ const home = locales[locale].path;
 
 const items = [
   { href: `${home}#sobre`, label: strings.nav.about },
+  { href: `${home}#resultados`, label: strings.nav.results },
   { href: `${home}#trajetoria`, label: strings.nav.experience },
   { href: `${home}#tecnologias`, label: strings.nav.tech },
-  { href: `${home}#certificacoes`, label: strings.nav.certifications },
   { href: `${home}#projetos`, label: strings.nav.projects },
   { href: `${home}#servicos`, label: strings.nav.services },
 ];
@@ -82,6 +82,7 @@ const hasManyLocales = Object.keys(locales).length > 1;
   }
 
   .bar {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -218,6 +219,28 @@ const hasManyLocales = Object.keys(locales).length > 1;
 
     .nav-mobile {
       display: none;
+    }
+  }
+
+  /* Progresso da leitura na base da barra (só CSS). */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .bar::after {
+        content: '';
+        position: absolute;
+        inset: auto var(--radius-lg) -1px;
+        height: 2px;
+        background: var(--accent);
+        transform-origin: left;
+        animation: progress linear both;
+        animation-timeline: var(--timeline-page);
+      }
+    }
+  }
+
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
     }
   }
 </style>
