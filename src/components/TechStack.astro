@@ -16,11 +16,11 @@ const strings = t(locale);
 const order: TechCategoryId[] = [
   'cloud',
   'iac',
+  'os',
+  'scripting',
   'containers',
   'cicd',
   'observability',
-  'os',
-  'scripting',
 ];
 const groups = order
   .map((id) => ({
@@ -35,35 +35,24 @@ const groups = order
   <div class="container">
     <SectionHeading id="tecnologias-title" num="03" title={strings.nav.tech} />
 
-    <ul class="legend mono reveal" role="list">
-      <li>
-        <span class="swatch daily" aria-hidden="true"></span>
-        {strings.tech.daily}
-      </li>
-      <li>
-        <span class="swatch learning" aria-hidden="true"></span>
-        {strings.tech.learning}
-      </li>
-    </ul>
-
     <div class="groups">
       {groups.map((group) => (
-        <section class="group reveal" aria-labelledby={`tech-${group.id}`}>
+        <section
+          class:list={['group', `group-${group.id}`, 'reveal']}
+          aria-labelledby={`tech-${group.id}`}
+        >
           <h3 id={`tech-${group.id}`} class="mono">
             {group.label}
           </h3>
-          <ul class="chips" role="list">
+          <ul class="tiles" role="list">
             {group.items.map((tech) => (
-              <li class:list={['chip', tech.level]}>
+              <li class="tile">
                 {tech.image && (
-                  <span class="chip-logo">
-                    <Image src={tech.image} alt="" width={64} fit="inside" loading="lazy" />
+                  <span class="tile-logo">
+                    <Image src={tech.image} alt="" width={96} fit="inside" loading="lazy" />
                   </span>
                 )}
                 <span>{tech.name}</span>
-                {tech.level === 'learning' && (
-                  <span class="visually-hidden">({strings.tech.learning})</span>
-                )}
               </li>
             ))}
           </ul>
@@ -74,40 +63,9 @@ const groups = order
 </section>
 
 <style>
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
-    margin-bottom: var(--space-6);
-    color: var(--text-muted);
-    font-size: var(--step--1);
-  }
-
-  .legend li {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-  }
-
-  .swatch {
-    width: 0.9rem;
-    height: 0.9rem;
-    border-radius: 4px;
-  }
-
-  .swatch.daily {
-    border: 1px solid var(--accent);
-    background: var(--accent-soft);
-  }
-
-  .swatch.learning {
-    border: 1px dashed var(--secondary);
-  }
-
   .groups {
     display: grid;
     gap: var(--space-4);
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
   }
 
   .group {
@@ -122,54 +80,78 @@ const groups = order
     color: var(--text-muted);
     font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
   }
 
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
+  .tiles {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fill, minmax(5.75rem, 1fr));
   }
 
-  .chip {
-    display: inline-flex;
-    align-items: center;
+  .tile {
+    display: grid;
     gap: var(--space-2);
-    padding: 0.4rem 0.75rem;
-    border: 1px solid var(--border-strong);
+    justify-items: center;
+    padding: var(--space-3) var(--space-2);
+    border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     background: var(--bg-elev);
     font-size: var(--step--1);
     font-weight: 500;
+    text-align: center;
+    transition: border-color 0.2s var(--ease);
   }
 
-  .chip.daily {
-    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-  }
-
-  .chip.learning {
-    border-style: dashed;
-    border-color: var(--secondary);
-    background: var(--secondary-soft);
+  .tile:hover {
+    border-color: var(--accent);
   }
 
   /* Fundo branco nos dois temas: as logos oficiais foram feitas para fundo claro. */
-  .chip-logo {
+  .tile-logo {
     display: grid;
     grid-template: 100% / 100%;
-    flex: none;
     place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    padding: 0.2rem;
+    width: 3rem;
+    height: 3rem;
+    padding: 0.3rem;
     border-radius: var(--radius-sm);
     background: #fff;
   }
 
-  .chip-logo :global(img) {
+  .tile-logo :global(img) {
     width: 100%;
     height: 100%;
     object-fit: contain;
+  }
+
+  @media (min-width: 40rem) {
+    .groups {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .group-observability {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* Desktop: quatro grupos de dois itens em cima; embaixo, larguras pelo nº de itens. */
+  @media (min-width: 68rem) {
+    .groups {
+      grid-template-columns: repeat(12, 1fr);
+    }
+
+    .group {
+      grid-column: span 3;
+    }
+
+    .group-cicd {
+      grid-column: span 5;
+    }
+
+    .group-observability {
+      grid-column: span 4;
+    }
   }
 </style>

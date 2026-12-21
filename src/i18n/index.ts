@@ -39,8 +39,6 @@ export interface UiStrings {
   };
   tech: {
     categories: Record<TechCategoryId, string>;
-    daily: string;
-    learning: string;
   };
   certifications: { verify: string; issuedIn: string };
   projects: { title: string; status: Record<ProjectStatus, string>; open: string };
@@ -88,8 +86,6 @@ export const ui: Record<Locale, UiStrings> = {
         os: 'Sistemas Operacionais',
         scripting: 'Linguagens & Scripting',
       },
-      daily: 'Uso no dia a dia',
-      learning: 'Estudando',
     },
     certifications: { verify: 'Verificar no Credly', issuedIn: 'Emitida em' },
     projects: {

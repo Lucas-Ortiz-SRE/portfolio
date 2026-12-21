@@ -37,13 +37,10 @@ export const experienceSharedSchema = z.object({
   tags: z.array(z.string()),
 });
 
-export const techLevel = z.enum(['daily', 'learning']);
-
 export const techSchema = z.object({
   name: z.string(),
   /** Nome do arquivo em src/assets/tech/ (sem extensão). null = só texto. */
   logo: z.string().nullable(),
-  level: techLevel,
 });
 
 export const techCategoryId = z.enum([

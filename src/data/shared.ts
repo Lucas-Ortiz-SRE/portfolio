@@ -42,28 +42,33 @@ const shared: Shared = {
     // TODO: experiências anteriores
   ],
   tech: {
-    // TODO: confirmar o nível de cada item ('daily' = dia a dia, 'learning' = estudando).
-    cloud: [{ name: 'AWS', logo: 'aws', level: 'daily' }],
-    iac: [{ name: 'Ansible', logo: 'ansible', level: 'daily' }],
-    containers: [{ name: 'Kubernetes', logo: 'kubernetes', level: 'learning' }],
+    cloud: [
+      { name: 'AWS', logo: 'aws' },
+      { name: 'Azure', logo: 'azure' },
+    ],
+    iac: [
+      { name: 'Terraform', logo: 'terraform' },
+      { name: 'Ansible', logo: 'ansible' },
+    ],
+    containers: [{ name: 'Kubernetes', logo: 'kubernetes' }],
     cicd: [
-      { name: 'Argo CD', logo: 'argocd', level: 'daily' },
-      { name: 'Jenkins', logo: 'jenkins', level: 'daily' },
-      { name: 'GitHub', logo: 'github', level: 'daily' },
-      { name: 'GitLab', logo: 'gitlab', level: 'daily' },
+      { name: 'Argo CD', logo: 'argocd' },
+      { name: 'Jenkins', logo: 'jenkins' },
+      { name: 'GitHub', logo: 'github' },
+      { name: 'GitLab', logo: 'gitlab' },
     ],
     observability: [
-      { name: 'Datadog', logo: 'datadog', level: 'daily' },
-      { name: 'Grafana', logo: 'grafana', level: 'daily' },
-      { name: 'Prometheus', logo: 'prometheus', level: 'daily' },
+      { name: 'Datadog', logo: 'datadog' },
+      { name: 'Grafana', logo: 'grafana' },
+      { name: 'Prometheus', logo: 'prometheus' },
     ],
     os: [
-      { name: 'Linux', logo: 'linux', level: 'learning' },
-      { name: 'Windows', logo: 'windows', level: 'daily' },
+      { name: 'Linux', logo: 'linux' },
+      { name: 'Windows', logo: 'windows' },
     ],
     scripting: [
-      { name: 'Go', logo: 'golang', level: 'daily' },
-      { name: 'Python', logo: 'python', level: 'daily' },
+      { name: 'Go', logo: 'golang' },
+      { name: 'Python', logo: 'python' },
     ],
   },
   certifications: [

@@ -47,7 +47,7 @@ Você não precisa mexer nos componentes. Todo o conteúdo fica em `src/data/`.
 
 - **Textos (apresentação, sobre, descrições, contato):** `src/data/pt-BR.ts`.
 - **Links (LinkedIn, GitHub, e-mail alias, currículo):** `links` em `src/data/shared.ts`. Um link `null` esconde o botão correspondente.
-- **Tecnologias:** `tech` em `src/data/shared.ts`. Cada item tem `name`, `logo` (nome do arquivo em `src/assets/tech/`, ou `null` para só texto) e `level` (`'daily'` = uso no dia a dia, `'learning'` = estudando). Categorias vazias não aparecem.
+- **Tecnologias:** `tech` em `src/data/shared.ts`. Cada item tem `name` e `logo` (nome do arquivo em `src/assets/tech/`, ou `null` para só texto). Categorias vazias não aparecem.
 - **Certificações:** `certifications` em `src/data/shared.ts` (`year`, `credlyUrl` e `badge`).
 - **Projetos:** `projects` em `shared.ts` (link e status) e o nome/descrição em `pt-BR.ts`, com o mesmo `id`.
 
