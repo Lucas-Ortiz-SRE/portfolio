@@ -7,7 +7,7 @@ Portfólio profissional de Lucas Ortiz (SRE). Página única, estática, com foc
 - Astro 7 com `output: 'static'` e TypeScript no preset `strictest`.
 - Node 26 LTS (`.nvmrc` e `engines`). Versões exatas no `package.json` (`.npmrc` com `save-exact`). O lockfile é commitado.
 - CSS puro com variáveis (`src/styles/`). Sem Tailwind e sem frameworks de UI.
-- Fontes self-hosted via `@fontsource-variable/*`. Ícones de tecnologia via `simple-icons` (CC0), renderizados no build.
+- Fontes self-hosted via `@fontsource-variable/*`. Logos de tecnologia em `src/assets/tech/` (enviadas pelo Lucas); ícone do GitHub nos botões via `simple-icons` (CC0).
 - Imagens sempre via `astro:assets` (`<Picture>` com AVIF/WebP).
 
 ## Comandos
@@ -26,7 +26,7 @@ npm run images        # trata as imagens de private/ (remove metadados) para src
 2. **Sem inline no HTML final.** Nada de `<script>` inline (exceto `application/ld+json`), nada de atributo `style=` nem `<style>`. Estilos vão em arquivos `.css` importados; JS de cliente vai em `public/*.js`. O `scripts/check-no-inline.mjs` roda depois do build e quebra se encontrar inline. Isso mantém a CSP do `public/_headers` sem `unsafe-inline`.
 3. **Zero JS no cliente por padrão.** Hoje o único JS é `public/theme.js` (toggle de tema). Nada de scripts de terceiros, analytics ou pixels.
 4. **Dados pessoais:** não publicar telefone, endereço, CPF/RG, data de nascimento nem e-mail pessoal. Não citar nomes de clientes da época de consultoria (descrever só setor e escala).
-5. **Imagens e PDFs:** os originais ficam em `private/` (ignorado pelo git). Só a versão tratada pelo `npm run images` entra em `src/assets/`.
+5. **Imagens e PDFs:** os originais ficam em `private/` ou `images/` (ignorados pelo git). Só a versão tratada pelo `npm run images` entra em `src/assets/`.
 6. **Links externos** sempre pelo componente `ExternalLink.astro` (`rel="noopener noreferrer"`).
 7. Não fazer deploy, criar contas, instalar ferramentas globais ou configurar serviços externos sem perguntar ao Lucas.
 

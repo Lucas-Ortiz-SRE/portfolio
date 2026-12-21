@@ -4,7 +4,7 @@ Site-portfólio profissional de **Lucas Ortiz, Site Reliability Engineer**. É u
 
 - **Stack:** Astro 7 (saída 100% estática), TypeScript `strictest`, CSS puro com variáveis.
 - **JS no cliente:** só o toggle de tema (`public/theme.js`, ~1 KB). Sem frameworks de UI, sem scripts de terceiros, sem analytics.
-- **Fontes e ícones self-hosted:** Inter e JetBrains Mono via `@fontsource-variable` (licença OFL). Ícones de tecnologia via [Simple Icons](https://simpleicons.org) (CC0), renderizados no build. Marcas sem ícone no pacote (ex.: AWS) aparecem só com texto.
+- **Fontes e ícones self-hosted:** Inter e JetBrains Mono via `@fontsource-variable` (licença OFL). Logos de tecnologias em `src/assets/tech/`; o ícone do GitHub nos botões vem do [Simple Icons](https://simpleicons.org) (CC0).
 - **Hospedagem:** Cloudflare Pages (headers de segurança via `public/_headers`).
 
 ## Como rodar
@@ -47,7 +47,7 @@ Você não precisa mexer nos componentes. Todo o conteúdo fica em `src/data/`.
 
 - **Textos (apresentação, sobre, descrições, contato):** `src/data/pt-BR.ts`.
 - **Links (LinkedIn, GitHub, e-mail alias, currículo):** `links` em `src/data/shared.ts`. Um link `null` esconde o botão correspondente.
-- **Tecnologias:** `tech` em `src/data/shared.ts`. Cada item tem `name`, `icon` (slug do [Simple Icons](https://simpleicons.org), ou `null` para só texto) e `level` (`'daily'` = uso no dia a dia, `'learning'` = estudando). Categorias vazias não aparecem.
+- **Tecnologias:** `tech` em `src/data/shared.ts`. Cada item tem `name`, `logo` (nome do arquivo em `src/assets/tech/`, ou `null` para só texto) e `level` (`'daily'` = uso no dia a dia, `'learning'` = estudando). Categorias vazias não aparecem.
 - **Certificações:** `certifications` em `src/data/shared.ts` (`year`, `credlyUrl` e `badge`).
 - **Projetos:** `projects` em `shared.ts` (link e status) e o nome/descrição em `pt-BR.ts`, com o mesmo `id`.
 
@@ -88,6 +88,7 @@ As imagens originais **nunca** entram no repositório, porque podem ter EXIF, GP
    - foto do hero: `private/profile.jpg` (ou `.png`, `.webp`, `.heic`)
    - logos das empresas: `private/logos/<id>.png` (ou `.svg`), ex.: `private/logos/pagbank.png`
    - badges das certificações: `private/badges/<id>.png`, ex.: `private/badges/aws-devops-pro.png`
+   - logos das tecnologias: `private/tech/<nome>.png`, ex.: `private/tech/aws.svg`
    - currículo (opcional): `private/cv.pdf`. Precisa de `npm install -D -E pdf-lib` antes.
 2. Rode `npm run images`. O script reencoda tudo sem metadados e confere que nada sobrou. As saídas vão para `src/assets/photo/profile.jpg`, `src/assets/logos/*.png` e `src/assets/badges/*.png` (e `public/lucas-ortiz-cv.pdf`). SVGs viram PNG para evitar SVG com script embutido.
 3. Aponte os nomes em `src/data/shared.ts` (`logo`, `badge`; para o currículo, `links.resume: '/lucas-ortiz-cv.pdf'`).

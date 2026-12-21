@@ -67,7 +67,7 @@ const items = shared.experiences.map((exp) => {
             <header class="card-head">
               <span class="logo">
                 {item.logoImage ? (
-                  <Image src={item.logoImage} alt="" width={48} height={48} />
+                  <Image src={item.logoImage} alt="" width={96} />
                 ) : (
                   <span class="monogram mono" aria-hidden="true">
                     {item.monogram}
@@ -218,6 +218,7 @@ const items = shared.experiences.map((exp) => {
 
   .logo {
     display: grid;
+    grid-template: 100% / 100%;
     flex: none;
     place-items: center;
     width: 3rem;

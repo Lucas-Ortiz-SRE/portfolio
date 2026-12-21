@@ -41,8 +41,8 @@ export const techLevel = z.enum(['daily', 'learning']);
 
 export const techSchema = z.object({
   name: z.string(),
-  /** Slug do Simple Icons (https://simpleicons.org). null = só texto. */
-  icon: z.string().nullable(),
+  /** Nome do arquivo em src/assets/tech/ (sem extensão). null = só texto. */
+  logo: z.string().nullable(),
   level: techLevel,
 });
 

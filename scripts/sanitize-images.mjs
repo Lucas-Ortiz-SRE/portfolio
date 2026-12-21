@@ -4,6 +4,7 @@
 //   private/profile.(jpg|png|webp|heic...)  -> src/assets/photo/profile.jpg
 //   private/logos/<nome>.(png|jpg|svg|...)  -> src/assets/logos/<nome>.png
 //   private/badges/<nome>.(png|jpg|svg|...) -> src/assets/badges/<nome>.png
+//   private/tech/<nome>.(png|jpg|svg|...)   -> src/assets/tech/<nome>.png
 //   private/cv.pdf                          -> public/lucas-ortiz-cv.pdf (precisa de pdf-lib)
 //
 // Uso: npm run images
@@ -63,12 +64,16 @@ if (photo) {
 for (const [from, to] of [
   [join(PRIVATE, 'logos'), 'src/assets/logos'],
   [join(PRIVATE, 'badges'), 'src/assets/badges'],
+  [join(PRIVATE, 'tech'), 'src/assets/tech'],
 ]) {
   for (const file of await listImages(from)) {
     await mkdir(to, { recursive: true });
     const isSvg = extname(file).toLowerCase() === '.svg';
     const out = join(to, `${parse(file).name.toLowerCase()}.png`);
-    await clean(file, { density: isSvg ? 384 : undefined })
+    let image = clean(file, { density: isSvg ? 384 : undefined });
+    // Logos de tecnologia aparecem pequenas: corta a margem vazia para aproveitar o espaço.
+    if (to.endsWith('tech')) image = image.trim();
+    await image
       .resize({ width: 512, height: 512, fit: 'inside', withoutEnlargement: !isSvg })
       .png({ compressionLevel: 9 })
       .toFile(out);

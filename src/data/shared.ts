@@ -24,7 +24,7 @@ const shared: Shared = {
     {
       id: 'pagbank',
       company: 'PagBank',
-      logo: null, // TODO: logo do PagBank em src/assets/logos/pagbank.(png|svg)
+      logo: 'pagbank',
       start: '2026-11',
       end: null,
       current: true,
@@ -33,7 +33,7 @@ const shared: Shared = {
     {
       id: 'clouddog',
       company: 'CloudDog',
-      logo: null, // TODO: logo da CloudDog em src/assets/logos/clouddog.(png|svg)
+      logo: 'clouddog',
       start: null, // TODO: início na CloudDog (AAAA-MM)
       end: null, // TODO: fim na CloudDog (AAAA-MM)
       current: false,
@@ -42,17 +42,29 @@ const shared: Shared = {
     // TODO: experiências anteriores
   ],
   tech: {
-    // TODO: confirmar a lista completa. Itens abaixo vieram dos exemplos do briefing.
-    cloud: [{ name: 'AWS', icon: null, level: 'daily' }],
-    iac: [
-      { name: 'Terraform', icon: 'terraform', level: 'daily' },
-      { name: 'Ansible', icon: 'ansible', level: 'daily' },
+    // TODO: confirmar o nível de cada item ('daily' = dia a dia, 'learning' = estudando).
+    cloud: [{ name: 'AWS', logo: 'aws', level: 'daily' }],
+    iac: [{ name: 'Ansible', logo: 'ansible', level: 'daily' }],
+    containers: [{ name: 'Kubernetes', logo: 'kubernetes', level: 'learning' }],
+    cicd: [
+      { name: 'Argo CD', logo: 'argocd', level: 'daily' },
+      { name: 'Jenkins', logo: 'jenkins', level: 'daily' },
+      { name: 'GitHub', logo: 'github', level: 'daily' },
+      { name: 'GitLab', logo: 'gitlab', level: 'daily' },
     ],
-    containers: [{ name: 'Kubernetes', icon: 'kubernetes', level: 'learning' }],
-    cicd: [],
-    observability: [],
-    os: [{ name: 'Linux', icon: 'linux', level: 'learning' }],
-    scripting: [],
+    observability: [
+      { name: 'Datadog', logo: 'datadog', level: 'daily' },
+      { name: 'Grafana', logo: 'grafana', level: 'daily' },
+      { name: 'Prometheus', logo: 'prometheus', level: 'daily' },
+    ],
+    os: [
+      { name: 'Linux', logo: 'linux', level: 'learning' },
+      { name: 'Windows', logo: 'windows', level: 'daily' },
+    ],
+    scripting: [
+      { name: 'Go', logo: 'golang', level: 'daily' },
+      { name: 'Python', logo: 'python', level: 'daily' },
+    ],
   },
   certifications: [
     {
@@ -61,7 +73,7 @@ const shared: Shared = {
       issuer: 'Amazon Web Services',
       year: null, // TODO: ano
       credlyUrl: null, // TODO: link de verificação no Credly
-      badge: null, // TODO: imagem do badge em src/assets/badges/
+      badge: 'aws-devops-pro',
     },
     {
       id: 'aws-sysops',
@@ -69,7 +81,7 @@ const shared: Shared = {
       issuer: 'Amazon Web Services',
       year: null, // TODO: ano
       credlyUrl: null, // TODO: link Credly
-      badge: null, // TODO: badge
+      badge: 'aws-sysops',
     },
     {
       id: 'aws-ccp',
@@ -77,7 +89,7 @@ const shared: Shared = {
       issuer: 'Amazon Web Services',
       year: null, // TODO: ano
       credlyUrl: null, // TODO: link Credly
-      badge: null, // TODO: badge
+      badge: 'aws-ccp',
     },
     {
       id: 'finops-practitioner',
@@ -85,7 +97,7 @@ const shared: Shared = {
       issuer: 'FinOps Foundation',
       year: null, // TODO: ano
       credlyUrl: null, // TODO: link Credly
-      badge: null, // TODO: badge
+      badge: 'finops-practitioner',
     },
   ],
   projects: [

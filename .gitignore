@@ -38,3 +38,6 @@ desktop.ini
 # Ferramentas locais
 .wrangler/
 .dev.vars
+
+# Imagens originais do Lucas (podem ter EXIF/GPS). Mesma regra de private/.
+/images/

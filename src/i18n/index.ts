@@ -86,7 +86,7 @@ export const ui: Record<Locale, UiStrings> = {
         cicd: 'CI/CD',
         observability: 'Observabilidade',
         os: 'Sistemas Operacionais',
-        scripting: 'Scripting',
+        scripting: 'Linguagens & Scripting',
       },
       daily: 'Uso no dia a dia',
       learning: 'Estudando',
