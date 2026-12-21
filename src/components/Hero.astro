@@ -205,7 +205,6 @@ const badges = shared.certifications.flatMap((cert) => {
     display: grid;
     gap: var(--space-5);
     align-content: center;
-    order: 1;
     padding-bottom: var(--space-6);
   }
 
@@ -269,9 +268,27 @@ const badges = shared.certifications.flatMap((cert) => {
     white-space: nowrap;
   }
 
+  /* Abaixo do desktop o retrato se apoia na linha dos dados, que vêm logo depois. */
   @media (max-width: 67.99rem) {
+    .grid {
+      row-gap: 0;
+    }
+
     .portrait {
-      order: 2;
+      margin-top: var(--space-7);
+    }
+
+    .facts {
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--border);
+    }
+  }
+
+  @media (min-width: 48rem) and (max-width: 67.99rem) {
+    .facts {
+      grid-template-columns: repeat(3, auto);
+      justify-content: space-between;
+      align-content: start;
     }
   }
 
@@ -288,7 +305,7 @@ const badges = shared.certifications.flatMap((cert) => {
 
   @media (min-width: 68rem) {
     .grid {
-      grid-template-columns: 1fr 31rem 14rem;
+      grid-template-columns: minmax(0, 1fr) clamp(26rem, 39vw, 31rem) 11.5rem;
       gap: var(--space-5);
       align-items: center;
     }
@@ -300,7 +317,6 @@ const badges = shared.certifications.flatMap((cert) => {
     }
 
     .facts {
-      order: 0;
       padding-block: var(--space-7);
     }
 

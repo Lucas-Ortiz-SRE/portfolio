@@ -12,7 +12,6 @@ const content: LocaleContent = {
       'Lucas Ortiz, Site Reliability Engineer. Confiabilidade, automação e infraestrutura em nuvem AWS para sistemas críticos.',
   },
   hero: {
-    greeting: 'Olá, eu sou',
     role: 'Site Reliability Engineer',
     // TODO: revisar a frase de apresentação.
     tagline:

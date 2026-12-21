@@ -95,7 +95,6 @@ export const localeContentSchema = z.object({
     description: z.string().max(170),
   }),
   hero: z.object({
-    greeting: z.string(),
     role: z.string(),
     tagline: z.string(),
     photoAlt: z.string(),
