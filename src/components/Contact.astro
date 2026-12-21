@@ -2,7 +2,6 @@
 import type { Shared } from '../data/schema';
 import type { Locale } from '../i18n';
 import { getContent, t } from '../i18n';
-import BrandIcon from './BrandIcon.astro';
 import ExternalLink from './ExternalLink.astro';
 import SectionHeading from './SectionHeading.astro';
 import UiIcon from './UiIcon.astro';
@@ -30,15 +29,6 @@ const strings = t(locale);
             <ExternalLink class="btn btn--primary" href={shared.links.linkedin}>
               {strings.hero.linkedin}
               <UiIcon name="arrowUpRight" />
-              <span class="visually-hidden">{strings.externalHint}</span>
-            </ExternalLink>
-          </li>
-        )}
-        {shared.links.github && (
-          <li>
-            <ExternalLink class="btn" href={shared.links.github}>
-              <BrandIcon slug="github" />
-              {strings.hero.github}
               <span class="visually-hidden">{strings.externalHint}</span>
             </ExternalLink>
           </li>
