@@ -100,7 +100,8 @@ Com a foto em `src/assets/photo/profile.jpg`, o hero passa a mostrá-la automati
 
 O site é estático (o build gera `dist/`) e vai para o **GitHub Pages**, em <https://lucas-ortiz-engineer.github.io>.
 
-- O job `deploy` do `.github/workflows/ci.yml` publica a cada push na `main`, só depois de build, audit e gitleaks passarem. Não há token guardado: a autenticação é por OIDC.
+- **Produção:** branch `main`, em `/`. **Dev:** branch `dev`, em <https://lucas-ortiz-engineer.github.io/np/> (público, mas com `noindex`). Novidades vão primeiro para a `dev` e só entram na `main` depois de aprovadas.
+- O `.github/workflows/ci.yml` publica a cada push na `main` ou na `dev`, só depois de build, audit e gitleaks passarem. As duas versões vão no mesmo pacote; a branch que não recebeu o push entra na última versão que passou no CI. Não há token guardado: a autenticação é por OIDC.
 - Para esse endereço, o repositório precisa se chamar `lucas-ortiz-engineer.github.io`, com **Settings → Pages → Source: GitHub Actions**. Enquanto o Pages não estiver ativado, o job de deploy é pulado.
 
 O GitHub Pages **não permite headers HTTP customizados**, então `public/_headers` é ignorado lá:

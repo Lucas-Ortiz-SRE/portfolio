@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
   workflow_dispatch:
 
@@ -10,9 +10,10 @@ on:
 permissions:
   contents: read
 
+# main e dev publicam o mesmo site (/ e /np/), então rodam um de cada vez e sem
+# cancelar o que está em andamento. PRs cancelam a execução anterior do mesmo PR.
 concurrency:
-  group: ci-${{ github.ref }}
-  # Na main não cancela, para nunca interromper um deploy no meio.
+  group: ${{ github.event_name == 'pull_request' && format('ci-{0}', github.ref) || 'pages' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -61,14 +62,6 @@ jobs:
           format: markdown
           output: lychee/out.md
 
-      # Só na main e com o GitHub Pages ativado no repositório.
-      - name: Empacotar o site
-        if: github.ref == 'refs/heads/main' && github.event.repository.has_pages
-        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
-        with:
-          path: dist
-          include-hidden-files: true # .well-known/security.txt
-
   audit:
     name: npm audit
     runs-on: ubuntu-latest
@@ -107,10 +100,90 @@ jobs:
           GITLEAKS_ENABLE_COMMENTS: false
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
 
+  # O GitHub Pages publica um único pacote por repositório: main em / e dev em /np/.
+  # A branch que recebeu o push entra na versão atual (já checada acima); a outra entra
+  # na última versão que passou no CI, para uma nunca publicar código quebrado da outra.
+  package:
+    name: Montar o site (produção + dev)
+    needs: [build, audit, gitleaks]
+    if: contains(fromJSON('["refs/heads/main", "refs/heads/dev"]'), github.ref) && github.event.repository.has_pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Escolher as versões
+        id: refs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # --event push é essencial: sem ele, um PR de fork com uma branch chamada
+          # "main" ou "dev" poderia ter o código dele publicado aqui.
+          last_ok() {
+            gh run list --workflow ci.yml --branch "$1" --event push --status success --limit 1 \
+              --json headSha --jq '.[0].headSha // empty'
+          }
+          if [ "$GITHUB_REF_NAME" = main ]; then
+            prod=$GITHUB_SHA
+            dev=$(last_ok dev)
+          else
+            prod=$(last_ok main)
+            dev=$GITHUB_SHA
+          fi
+          [ -n "$prod" ] || { echo "::error::Nenhuma versão aprovada da main"; exit 1; }
+          echo "prod=$prod" >> "$GITHUB_OUTPUT"
+          echo "dev=$dev" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.refs.outputs.prod }}
+          path: prod
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.refs.outputs.dev != ''
+        with:
+          ref: ${{ steps.refs.outputs.dev }}
+          path: dev
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: prod/.nvmrc
+          cache: npm
+          cache-dependency-path: '*/package-lock.json'
+
+      - name: Build da produção
+        working-directory: prod
+        run: npm ci && npm run build && cp -r dist ../_site
+
+      - name: Build do dev
+        if: steps.refs.outputs.dev != ''
+        working-directory: dev
+        run: npm ci && npm run build:dev && cp -r dist ../_site/np
+
+      - name: Links internos do pacote
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --offline
+            --no-progress
+            --include-fragments
+            --index-files index.html
+            --root-dir ${{ github.workspace }}/_site
+            './_site/**/*.html'
+          fail: true
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+          include-hidden-files: true # .well-known/security.txt
+
   deploy:
     name: Deploy no GitHub Pages
-    needs: [build, audit, gitleaks]
-    if: github.ref == 'refs/heads/main' && github.event.repository.has_pages
+    needs: package
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
