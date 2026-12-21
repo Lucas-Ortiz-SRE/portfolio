@@ -93,32 +93,32 @@ const shared: Shared = {
       id: 'aws-devops-pro',
       name: 'AWS Certified DevOps Engineer – Professional',
       issuer: 'Amazon Web Services',
-      year: null, // TODO: ano
-      credlyUrl: null, // TODO: link de verificação no Credly
+      year: 2025,
+      credlyUrl: 'https://www.credly.com/badges/b2449a65-ed05-43c7-bf79-41f197db8790',
       badge: 'aws-devops-pro',
     },
     {
       id: 'aws-sysops',
       name: 'AWS Certified SysOps Administrator – Associate',
       issuer: 'Amazon Web Services',
-      year: null, // TODO: ano
-      credlyUrl: null, // TODO: link Credly
+      year: 2025,
+      credlyUrl: 'https://www.credly.com/badges/d7a3c4f4-848c-495a-92aa-598c6958c167',
       badge: 'aws-sysops',
     },
     {
       id: 'aws-ccp',
       name: 'AWS Certified Cloud Practitioner',
       issuer: 'Amazon Web Services',
-      year: null, // TODO: ano
-      credlyUrl: null, // TODO: link Credly
+      year: 2024,
+      credlyUrl: 'https://www.credly.com/badges/e413dd71-13da-4f21-8956-b37667589eaf',
       badge: 'aws-ccp',
     },
     {
       id: 'finops-practitioner',
       name: 'FinOps Certified Practitioner',
       issuer: 'FinOps Foundation',
-      year: null, // TODO: ano
-      credlyUrl: null, // TODO: link Credly
+      year: 2025,
+      credlyUrl: 'https://www.credly.com/badges/52bace39-3132-43de-9081-67df71d3bfd1',
       badge: 'finops-practitioner',
     },
   ],

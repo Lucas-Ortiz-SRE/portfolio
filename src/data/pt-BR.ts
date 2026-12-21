@@ -43,7 +43,7 @@ const content: LocaleContent = {
       ],
     },
     'clouddog-sre': {
-      role: 'Site Reliability Engineer',
+      role: 'Site Reliability Engineer Junior',
       team: null,
       description:
         'Consultoria especializada em AWS. Infraestrutura de ponta a ponta para mais de 50 contas de clientes dos setores financeiro, fintech, e-commerce, gateways de pagamento, agronegócio e delivery.',
