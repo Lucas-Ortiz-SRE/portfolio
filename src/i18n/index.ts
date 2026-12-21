@@ -28,6 +28,7 @@ export interface UiStrings {
     tech: string;
     certifications: string;
     projects: string;
+    services: string;
     contact: string;
   };
   theme: { toggle: string };
@@ -62,6 +63,7 @@ export const ui: Record<Locale, UiStrings> = {
       tech: 'Tecnologias',
       certifications: 'Certificações',
       projects: 'Projetos',
+      services: 'Serviços',
       contact: 'Contato',
     },
     theme: { toggle: 'Alternar tema claro/escuro' },

@@ -33,6 +33,13 @@ export const uiIcons = {
   badge: '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>',
   globe:
     '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  // Serviços: arquitetura (nós ligados), FinOps (gráfico em queda), IaC (camadas), pipeline (etapas).
+  architecture:
+    '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',
+  finops: '<path d="M4 4v16h16"/><path d="m8 8 4 4 3-2 5 6M20 12v4h-4"/>',
+  iac: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5M3 17l9 5 9-5"/>',
+  pipeline:
+    '<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 12H11c3 0 2.5-6 5.5-6M11 12c3 0 2.5 6 5.5 6"/>',
 } as const;
 
 export type UiIconName = keyof typeof uiIcons;

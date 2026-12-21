@@ -140,6 +140,12 @@ const shared: Shared = {
     { id: 'terraform-modules', url: null, status: 'coming-soon', image: null },
     // TODO: projetos e conteúdos (repositórios, artigos, palestras)
   ],
+  services: [
+    { id: 'aws-architecture', icon: 'architecture' },
+    { id: 'finops', icon: 'finops' },
+    { id: 'terraform', icon: 'iac' },
+    { id: 'cicd', icon: 'pipeline' },
+  ],
 };
 
 export default sharedSchema.parse(shared);

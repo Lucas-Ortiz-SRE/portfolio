@@ -65,6 +65,9 @@ export const certificationSchema = z.object({
 
 export const projectStatus = z.enum(['in-progress', 'coming-soon', 'done']);
 
+/** Ícones de src/lib/icons.ts usados na seção de serviços. */
+export const serviceIcon = z.enum(['architecture', 'finops', 'iac', 'pipeline']);
+
 export const sharedSchema = z.object({
   name: z.string(),
   /** Apenas a região. Nunca endereço. */
@@ -82,6 +85,7 @@ export const sharedSchema = z.object({
       image: z.string().nullable(),
     }),
   ),
+  services: z.array(z.object({ id: z.string(), icon: serviceIcon })),
 });
 
 /** Textos traduzíveis. As chaves de experiência/projeto batem com os `id` de shared.ts. */
@@ -124,6 +128,13 @@ export const localeContentSchema = z.object({
       description: z.string(),
     }),
   ),
+  services: z.object({
+    title: z.string(),
+    intro: z.string(),
+    items: z.record(z.string(), z.object({ name: z.string(), description: z.string() })),
+    ctaText: z.string(),
+    ctaButton: z.string(),
+  }),
   contact: z.object({
     title: z.string(),
     text: z.string(),

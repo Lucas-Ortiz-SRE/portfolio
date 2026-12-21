@@ -79,6 +79,35 @@ const content: LocaleContent = {
       description: 'Repositório com vários módulos em Terraform.',
     },
   },
+  services: {
+    title: 'Serviços Personalizados',
+    intro:
+      'Cada ambiente tem seu contexto. Por isso, o trabalho começa entendendo o seu cenário e termina em uma solução feita para ele.',
+    items: {
+      'aws-architecture': {
+        name: 'Arquitetura de Soluções na AWS',
+        description:
+          'Desenho de arquiteturas seguras, escaláveis e resilientes, do zero ou a partir do ambiente que você já tem.',
+      },
+      finops: {
+        name: 'Análise de FinOps',
+        description:
+          'Diagnóstico dos seus custos na AWS para eliminar desperdícios, com rightsizing, Reserved Instances e Savings Plans.',
+      },
+      terraform: {
+        name: 'Infraestrutura como Código com Terraform',
+        description:
+          'Projetos na AWS provisionados com Terraform, em módulos reutilizáveis, versionados e fáceis de manter.',
+      },
+      cicd: {
+        name: 'Pipelines de CI/CD',
+        description:
+          'Criação de pipelines do zero e otimização das que já existem, para entregas mais rápidas e seguras.',
+      },
+    },
+    ctaText: 'Tem um projeto ou um problema para resolver?',
+    ctaButton: 'Falar no LinkedIn',
+  },
   contact: {
     title: 'Vamos conversar?',
     // TODO: revisar a chamada de contato.
