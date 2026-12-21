@@ -170,7 +170,13 @@ jobs:
         run: |
           for env in np dev; do
             [ -d "$env" ] || continue
-            (cd "$env" && npm ci && npm run build -- --base "/$env/" && cp -r dist "../_site/$env")
+            (
+              cd "$env"
+              npm ci
+              npx astro build --base "/$env/"
+              node scripts/check-no-inline.mjs
+              cp -r dist "../_site/$env"
+            )
           done
 
       - name: Links internos do pacote
