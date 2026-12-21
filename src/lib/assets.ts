@@ -37,8 +37,8 @@ function required(modules: Record<string, ImageModule>, name: string | null) {
   return image;
 }
 
-/** Retrato recortado do hero: src/assets/photo/cutout.png. */
-export const getPortrait = () => required(photos, 'cutout');
+/** Foto do hero: src/assets/photo/profile.jpg. */
+export const getPortrait = () => required(photos, 'profile');
 export const getLogo = (name: string | null) => required(logos, name);
 export const getBadge = (name: string | null) => required(badges, name);
 export const getTechLogo = (name: string | null) => required(tech, name);

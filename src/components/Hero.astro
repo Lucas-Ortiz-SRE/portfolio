@@ -81,8 +81,8 @@ const badges = shared.certifications.flatMap((cert) => {
           src={portrait}
           alt={hero.photoAlt}
           formats={['avif', 'webp']}
-          widths={[360, 480, 648]}
-          sizes="(min-width: 68rem) 34rem, 90vw"
+          widths={[320, 480, 640, 784]}
+          sizes="(min-width: 28rem) 25rem, 90vw"
           loading="eager"
           fetchpriority="high"
         />
@@ -178,27 +178,22 @@ const badges = shared.certifications.flatMap((cert) => {
     margin-top: var(--space-6);
   }
 
-  /* Retrato recortado na frente de um arco âmbar; os dois se apoiam na faixa de números. */
+  /* Foto dentro de um arco, com contorno âmbar; os dois se apoiam na linha de baixo. */
   .portrait {
-    position: relative;
-    isolation: isolate;
     align-self: end;
-    width: min(100%, 34rem);
+    width: min(100%, 25rem);
     margin-inline: auto;
-    padding-top: var(--space-5);
-  }
-
-  .portrait::before {
-    content: '';
-    position: absolute;
-    inset: 0 17% 0;
-    z-index: -1;
+    padding: 0.75rem 0.75rem 0;
+    border: 3px solid var(--beam);
+    border-bottom: 0;
     border-radius: 999px 999px 0 0;
-    background: var(--beam);
   }
 
   .portrait :global(img) {
     width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 999px 999px 0 0;
+    object-fit: cover;
   }
 
   .facts {

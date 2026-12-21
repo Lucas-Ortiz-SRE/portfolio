@@ -23,7 +23,7 @@
   --accent-soft: light-dark(rgb(154 82 0 / 0.1), rgb(245 181 68 / 0.12));
   --accent-contrast: light-dark(#ffffff, #1a1206);
   --accent-bg: light-dark(#9a5200, #f5b544);
-  --beam: #f5b544; /* arco do retrato e painel de contato: âmbar nos dois temas */
+  --beam: #f5b544; /* contorno do retrato e painel de contato: âmbar nos dois temas */
   --secondary: light-dark(#3b51c0, #8ea4ff); /* 6.2:1 / 8.1:1 */
   --secondary-soft: light-dark(rgb(59 81 192 / 0.08), rgb(142 164 255 / 0.1));
   --ok: light-dark(#15803d, #4ade80);

@@ -16,7 +16,7 @@ const content: LocaleContent = {
     // TODO: revisar a frase de apresentação.
     tagline:
       'Cuido para que sistemas críticos fiquem de pé: confiabilidade, automação e infraestrutura em nuvem.',
-    photoAlt: 'Lucas Ortiz sorrindo, de camisa polo preta',
+    photoAlt: 'Lucas Ortiz sorrindo, de camiseta laranja, no AWS Summit 2026',
   },
   about: {
     // TODO: revisar os parágrafos (rascunho montado com os dados do briefing).
