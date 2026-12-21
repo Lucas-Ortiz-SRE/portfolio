@@ -50,6 +50,7 @@ jobs:
           args: >-
             --no-progress
             --include-fragments
+            --index-files index.html
             --root-dir ${{ github.workspace }}/dist
             --exclude '^https://lucasortiz\.pages\.dev'
             --exclude 'linkedin\.com'

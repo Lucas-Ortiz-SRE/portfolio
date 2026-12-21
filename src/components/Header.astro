@@ -15,12 +15,12 @@ const strings = t(locale);
 const home = locales[locale].path;
 
 const items = [
-  { href: '#sobre', num: '01', label: strings.nav.about },
-  { href: '#trajetoria', num: '02', label: strings.nav.experience },
-  { href: '#tecnologias', num: '03', label: strings.nav.tech },
-  { href: '#certificacoes', num: '04', label: strings.nav.certifications },
-  { href: '#projetos', num: '05', label: strings.nav.projects },
-  { href: '#contato', num: '06', label: strings.nav.contact },
+  { href: `${home}#sobre`, num: '01', label: strings.nav.about },
+  { href: `${home}#trajetoria`, num: '02', label: strings.nav.experience },
+  { href: `${home}#tecnologias`, num: '03', label: strings.nav.tech },
+  { href: `${home}#certificacoes`, num: '04', label: strings.nav.certifications },
+  { href: `${home}#projetos`, num: '05', label: strings.nav.projects },
+  { href: `${home}#contato`, num: '06', label: strings.nav.contact },
 ];
 const hasManyLocales = Object.keys(locales).length > 1;
 ---
