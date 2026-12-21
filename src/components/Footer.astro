@@ -16,8 +16,10 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="container bar">
     <p>
-      {`© ${year} ${name}.`} <span class="muted">{strings.footer.builtWith}</span>
+      {`© ${year} ${name}. ${strings.footer.rights}`}{' '}
+      <span class="muted">{`${strings.footer.madeBy} ${name}.`}</span>
     </p>
+    {/* "#top" sem elemento com esse id: o navegador rola até o início da página. */}
     <a class="top" href="#top">
       {strings.footer.backToTop}
       <UiIcon name="arrowUp" />

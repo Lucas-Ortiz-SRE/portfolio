@@ -43,7 +43,7 @@ export interface UiStrings {
   certifications: { verify: string; issuedIn: string };
   projects: { title: string; status: Record<ProjectStatus, string>; open: string };
   contact: { email: string };
-  footer: { backToTop: string; rights: string; builtWith: string };
+  footer: { backToTop: string; rights: string; madeBy: string };
   notFound: { title: string; text: string; home: string };
   externalHint: string;
   months: readonly string[];
@@ -97,7 +97,7 @@ export const ui: Record<Locale, UiStrings> = {
     footer: {
       backToTop: 'Voltar ao topo',
       rights: 'Todos os direitos reservados.',
-      builtWith: 'Feito com Astro, sem rastreadores.',
+      madeBy: 'Desenvolvido por',
     },
     notFound: {
       title: 'Página não encontrada',
