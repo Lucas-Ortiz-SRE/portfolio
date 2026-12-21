@@ -82,6 +82,10 @@ const content: LocaleContent = {
       description:
         'Meu canal no YouTube sobre Linux, containers, Kubernetes, observabilidade e cloud, com exemplos práticos do dia a dia de SRE e DevOps.',
     },
+    'terraform-modules': {
+      name: 'Módulos Terraform',
+      description: 'Repositório com vários módulos em Terraform.',
+    },
   },
   contact: {
     title: 'Vamos conversar?',

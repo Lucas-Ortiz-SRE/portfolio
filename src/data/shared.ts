@@ -126,6 +126,8 @@ const shared: Shared = {
     { id: 'kubestronaut', url: null, status: 'in-progress', image: null },
     // TODO: link do canal quando estiver no ar.
     { id: 'kubetux', url: null, status: 'coming-soon', image: 'kubetux' },
+    // TODO: link do repositório quando for publicado.
+    { id: 'terraform-modules', url: null, status: 'coming-soon', image: null },
     // TODO: projetos e conteúdos (repositórios, artigos, palestras)
   ],
 };
