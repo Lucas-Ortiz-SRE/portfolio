@@ -1,8 +1,9 @@
 ---
 import '../styles/global.css';
 import SkipLink from '../components/SkipLink.astro';
+import shared from '../data/shared';
 import type { Locale } from '../i18n';
-import { t } from '../i18n';
+import { defaultLocale, getContent, locales, t } from '../i18n';
 
 interface Props {
   locale: Locale;
@@ -12,7 +13,26 @@ interface Props {
 }
 
 const { locale, title, description, noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const site = Astro.site;
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL('/og.png', site).href;
+const content = getContent(locale);
+const current = shared.experiences.find((e) => e.current);
+
+// JSON-LD só com dados públicos que já aparecem no site.
+const sameAs = [shared.links.linkedin, shared.links.github].filter((link): link is string =>
+  Boolean(link),
+);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: shared.name,
+  jobTitle: content.hero.role,
+  url: new URL(locales[locale].path, site).href,
+  image: ogImage,
+  ...(current && { worksFor: { '@type': 'Organization', name: current.company } }),
+  ...(sameAs.length > 0 && { sameAs }),
+};
 ---
 
 <!doctype html>
@@ -22,12 +42,52 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="author" content={shared.name} />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        {Object.entries(locales).map(([code, info]) => (
+          <link rel="alternate" hreflang={code} href={new URL(info.path, site).href} />
+        ))}
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={new URL(locales[defaultLocale].path, site).href}
+        />
+      </>
+    )}
+
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={shared.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locales[locale].ogLocale} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${shared.name} · ${content.hero.role}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Dados estruturados: bloco de dados, não é executado (a CSP não se aplica). -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <!-- Único JS do site: aplica o tema salvo antes da primeira pintura. -->
     <script is:inline src="/theme.js"></script>
-    <slot name="head" />
   </head>
   <body>
     <SkipLink label={t(locale).skipToContent} />
